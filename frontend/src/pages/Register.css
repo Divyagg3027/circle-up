@@ -1,0 +1,61 @@
+
+.register-container {
+    width: 380px;
+    margin: 70px auto;
+    padding: 30px;
+    text-align: center;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #cccccc;
+}
+
+.register-container h1 {
+    color: #5425c5;
+    margin-bottom: 10px;
+}
+
+.register-container p {
+    color: #666666;
+    margin-bottom: 25px;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.register-container input:focus {
+    outline: none;
+    border-color: #5425c5;
+}
+
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #e46363;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.register-container button:hover {
+    background-color: #51e162;
+}
+.login-container a,
+.register-container a {
+    color: #5425c5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-container a:hover,
+.register-container a:hover {
+    text-decoration: underline;
+}
