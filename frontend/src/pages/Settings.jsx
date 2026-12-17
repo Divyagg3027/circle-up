@@ -41,7 +41,7 @@ function Settings() {
 
             <button onClick={handleSave}>
                 Save Changes
-            </button>
+            </button> 
         </div>
     );
 }
