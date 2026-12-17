@@ -1,12 +1,15 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Settings() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
 
+    const navigate = useNavigate();
+
     function handleSave() {
-        if (name === "" || email === "") {
+        if (name.trim() === "" || email.trim() === "") {
             alert("Please fill all the fields");
         } else {
             alert("Profile details saved successfully!");
@@ -15,6 +18,10 @@ function Settings() {
 
     return (
         <div>
+            <button onClick={() => navigate("/dashboard")}>
+                Back to Dashboard
+            </button>
+
             <h1>Account Settings</h1>
             <p>Manage your CircleUp profile.</p>
 
@@ -34,7 +41,7 @@ function Settings() {
 
             <button onClick={handleSave}>
                 Save Changes
-            </button>
+            </button> 
         </div>
     );
 }

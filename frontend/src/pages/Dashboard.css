@@ -53,3 +53,22 @@
 .dashboard-card h3 {
     color: #5425c5;
 }
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sidebar-nav a:hover {
+    background-color: #7132bd;
+    padding-left: 20px;
+}

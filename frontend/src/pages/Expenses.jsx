@@ -1,20 +1,23 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Expenses() {
     const [expenseName, setExpenseName] = useState("");
     const [amount, setAmount] = useState("");
-
     const [expenses, setExpenses] = useState([]);
 
+    const navigate = useNavigate();
+
     function handleAddExpense() {
-        if (expenseName === "" || amount === "") {
+        if (expenseName.trim() === "" || amount === "") {
             alert("Please fill all the fields");
         } else if (Number(amount) <= 0) {
             alert("Enter a valid amount");
         } else {
             const newExpense = {
-                name: expenseName,
+                id: Date.now(),
+                name: expenseName.trim(),
                 amount: Number(amount)
             };
 
@@ -25,8 +28,20 @@ function Expenses() {
         }
     }
 
+    function handleDeleteExpense(id) {
+        const updatedExpenses = expenses.filter(
+            (expense) => expense.id !== id
+        );
+
+        setExpenses(updatedExpenses);
+    }
+
     return (
         <div>
+            <button onClick={() => navigate("/dashboard")}>
+                Back to Dashboard
+            </button>
+
             <h1>Shared Expenses</h1>
             <p>Manage your group expenses.</p>
 
@@ -50,12 +65,23 @@ function Expenses() {
 
             <h2>Expense List</h2>
 
-            {expenses.map((expense, index) => (
-                <div key={index}>
-                    <h3>{expense.name}</h3>
-                    <p>Amount: ₹{expense.amount}</p>
-                </div>
-            ))}
+            {expenses.length === 0 ? (
+                <p>No expenses added yet.</p>
+            ) : (
+                expenses.map((expense) => (
+                    <div key={expense.id}>
+                        <h3>{expense.name}</h3>
+
+                        <p>Amount: ₹{expense.amount}</p>
+
+                        <button
+                            onClick={() => handleDeleteExpense(expense.id)}
+                        >
+                            Delete
+                        </button>
+                    </div>
+                ))
+            )}
         </div>
     );
 }
