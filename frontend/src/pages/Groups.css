@@ -1,0 +1,246 @@
+
+/* Groups Main Page */
+
+.groups-page {
+    min-height: 100vh;
+    display: flex;
+    background: #fff7f2;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Groups Sidebar */
+
+.groups-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    padding: 35px 22px;
+    background: #292524;
+    color: #ffffff;
+}
+
+.groups-sidebar h2 {
+    margin-bottom: 45px;
+    color: #fb923c;
+    font-size: 28px;
+}
+
+.groups-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.groups-sidebar nav button {
+    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #f5f5f4;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.groups-sidebar nav button:hover {
+    background: #fb923c;
+    color: #292524;
+    transform: translateX(5px);
+}
+
+/* Groups Content */
+
+.groups-content {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+/* Header */
+
+.groups-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.groups-header h1 {
+    margin-bottom: 10px;
+    color: #7c2d12;
+    font-size: 32px;
+}
+
+.groups-header p {
+    color: #57534e;
+    font-size: 15px;
+}
+
+.groups-count {
+    padding: 12px 20px;
+    border-radius: 25px;
+    background: #fed7aa;
+    color: #7c2d12;
+    font-weight: bold;
+}
+
+/* Create Group Form */
+
+.groups-form {
+    max-width: 700px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #fed7aa;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(124, 45, 18, 0.07);
+}
+
+.groups-form h2 {
+    margin-bottom: 22px;
+    color: #9a3412;
+    font-size: 22px;
+}
+
+/* Form Labels */
+
+.groups-form label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #292524;
+    font-weight: 600;
+}
+
+/* Form Inputs */
+
+.groups-form input,
+.groups-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6d3d1;
+    border-radius: 9px;
+    background: #fffbf8;
+    color: #292524;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.groups-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.groups-form input:focus,
+.groups-form textarea:focus {
+    border-color: #ea580c;
+    box-shadow: 0 0 0 3px #ffedd5;
+}
+
+/* Create Group Button */
+
+.groups-form button {
+    padding: 13px 24px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: #ea580c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.groups-form button:hover {
+    background: #9a3412;
+    transform: translateY(-2px);
+}
+
+/* Your Groups Section */
+
+.groups-display {
+    margin-top: 40px;
+}
+
+.groups-display h2 {
+    margin-bottom: 22px;
+    color: #7c2d12;
+    font-size: 23px;
+}
+
+/* Group Cards Layout */
+
+.groups-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Empty Groups Message */
+
+.groups-empty {
+    padding: 45px 25px;
+    background: #ffffff;
+    border: 2px dashed #fdba74;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.groups-empty h3 {
+    margin-bottom: 12px;
+    color: #9a3412;
+    font-size: 21px;
+}
+
+.groups-empty p {
+    color: #57534e;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 950px) {
+    .groups-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .groups-page {
+        flex-direction: column;
+    }
+
+    .groups-sidebar {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .groups-sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .groups-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .groups-content {
+        padding: 22px;
+    }
+
+    .groups-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .groups-form {
+        padding: 20px;
+    }
+
+    .groups-content {
+        padding: 16px;
+    }
+}
