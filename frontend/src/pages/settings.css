@@ -1,0 +1,200 @@
+
+/* Main Page */
+
+.settings-page {
+    min-height: 100vh;
+    display: flex;
+    background: #e6f4f1;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Sidebar */
+
+.settings-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    padding: 35px 22px;
+    background: linear-gradient(180deg, #064e3b, #0f766e);
+    color: #ffffff;
+}
+
+.settings-sidebar h2 {
+    font-size: 28px;
+    margin-bottom: 45px;
+    color: #a7f3d0;
+    letter-spacing: 1px;
+}
+
+.settings-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.settings-sidebar nav button {
+    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #ecfdf5;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.settings-sidebar nav button:hover {
+    background: #a7f3d0;
+    color: #064e3b;
+    transform: translateX(5px);
+}
+
+/* Main Content */
+
+.settings-content {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+.settings-content h1 {
+    color: #064e3b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.settings-content > p {
+    color: #334155;
+    margin-bottom: 30px;
+}
+
+/* Settings Cards */
+
+.settings-section {
+    max-width: 850px;
+    padding: 28px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #b7e4d8;
+    border-radius: 16px;
+    box-shadow: 0 7px 20px rgba(6, 78, 59, 0.08);
+}
+
+.settings-section h2 {
+    color: #065f46;
+    font-size: 21px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #d1fae5;
+}
+
+/* Labels */
+
+.settings-section label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input Fields */
+
+.settings-section input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #94a3b8;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #172554;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.settings-section input:not([type="checkbox"]):focus {
+    background: #ffffff;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px #ccfbf1;
+}
+
+/* Checkbox */
+
+.settings-section input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-right: 10px;
+    accent-color: #0f766e;
+    vertical-align: middle;
+}
+
+/* Buttons */
+
+.settings-section button {
+    padding: 12px 22px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 9px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.settings-section button:hover {
+    background: #064e3b;
+    transform: translateY(-2px);
+}
+
+/* Logout Button */
+
+.settings-section .logout-button {
+    background: #b91c1c;
+    color: #ffffff;
+}
+
+.settings-section .logout-button:hover {
+    background: #7f1d1d;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+    .settings-page {
+        flex-direction: column;
+    }
+
+    .settings-sidebar {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .settings-sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .settings-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .settings-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .settings-content {
+        padding: 16px;
+    }
+
+    .settings-section {
+        padding: 20px;
+    }
+
+    .settings-content h1 {
+        font-size: 26px;
+    }
+}

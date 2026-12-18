@@ -1,87 +1,119 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useCircleUp } from "../context/CircleUpContext";
+import "./Expenses.css";
 
 function Expenses() {
     const [expenseName, setExpenseName] = useState("");
     const [amount, setAmount] = useState("");
-    const [expenses, setExpenses] = useState([]);
 
+    const { expenses, setExpenses } = useCircleUp();
     const navigate = useNavigate();
 
-    function handleAddExpense() {
-        if (expenseName.trim() === "" || amount === "") {
-            alert("Please fill all the fields");
-        } else if (Number(amount) <= 0) {
-            alert("Enter a valid amount");
-        } else {
-            const newExpense = {
-                id: Date.now(),
-                name: expenseName.trim(),
-                amount: Number(amount)
-            };
+    function handleAddExpense(e) {
+        e.preventDefault();
 
-            setExpenses([...expenses, newExpense]);
+        const numericAmount = Number(amount);
 
-            setExpenseName("");
-            setAmount("");
+        if (
+            !expenseName.trim() ||
+            !amount ||
+            !Number.isFinite(numericAmount) ||
+            numericAmount <= 0
+        ) {
+            alert("Enter a valid expense name and amount");
+            return;
         }
+
+        const newExpense = {
+            id: Date.now(),
+            name: expenseName.trim(),
+            amount: numericAmount
+        };
+
+        setExpenses((previousExpenses) => [
+            ...previousExpenses,
+            newExpense
+        ]);
+
+        setExpenseName("");
+        setAmount("");
     }
 
     function handleDeleteExpense(id) {
-        const updatedExpenses = expenses.filter(
-            (expense) => expense.id !== id
+        setExpenses((previousExpenses) =>
+            previousExpenses.filter((expense) => expense.id !== id)
         );
-
-        setExpenses(updatedExpenses);
     }
 
+    const total = expenses.reduce(
+        (sum, expense) => sum + Number(expense.amount),
+        0
+    );
+
     return (
-        <div>
-            <button onClick={() => navigate("/dashboard")}>
-                Back to Dashboard
-            </button>
+        <div className="expenses-page">
+            <aside className="expenses-sidebar">
+                <h2>CircleUp</h2>
+                <nav>
+                    <button onClick={() => navigate("/dashboard")}>Dashboard</button>
+                    <button onClick={() => navigate("/groups")}>Groups</button>
+                    <button onClick={() => navigate("/friends")}>Friends</button>
+                    <button onClick={() => navigate("/expenses")}>Expenses</button>
+                    <button onClick={() => navigate("/events")}>Events</button>
+                    <button onClick={() => navigate("/settings")}>Settings</button>
+                </nav>
+            </aside>
 
-            <h1>Shared Expenses</h1>
-            <p>Manage your group expenses.</p>
+            <main className="expenses-content">
+                <h1>Manage Expenses</h1>
+                <p>Track your shared expenses easily.</p>
 
-            <input
-                type="text"
-                placeholder="Expense name"
-                value={expenseName}
-                onChange={(e) => setExpenseName(e.target.value)}
-            />
+                <form className="expense-form" onSubmit={handleAddExpense}>
+                    <input
+                        type="text"
+                        placeholder="Expense name"
+                        value={expenseName}
+                        onChange={(e) => setExpenseName(e.target.value)}
+                        required
+                    />
 
-            <input
-                type="number"
-                placeholder="Amount"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-            />
+                    <input
+                        type="number"
+                        placeholder="Amount in ₹"
+                        value={amount}
+                        onChange={(e) => setAmount(e.target.value)}
+                        min="0.01"
+                        step="0.01"
+                        required
+                    />
 
-            <button onClick={handleAddExpense}>
-                Add Expense
-            </button>
+                    <button type="submit">Add Expense</button>
+                </form>
 
-            <h2>Expense List</h2>
+                <h2>Total Expenses: ₹{total.toFixed(2)}</h2>
+                <h2>Your Expenses</h2>
 
-            {expenses.length === 0 ? (
-                <p>No expenses added yet.</p>
-            ) : (
-                expenses.map((expense) => (
-                    <div key={expense.id}>
-                        <h3>{expense.name}</h3>
+                {expenses.length === 0 ? (
+                    <p>No expenses added yet.</p>
+                ) : (
+                    expenses.map((expense) => (
+                        <div className="expense-card" key={expense.id}>
+                            <div>
+                                <h3>{expense.name}</h3>
+                                <p>₹{Number(expense.amount).toFixed(2)}</p>
+                            </div>
 
-                        <p>Amount: ₹{expense.amount}</p>
-
-                        <button
-                            onClick={() => handleDeleteExpense(expense.id)}
-                        >
-                            Delete
-                        </button>
-                    </div>
-                ))
-            )}
+                            <button
+                                onClick={() => handleDeleteExpense(expense.id)}
+                            >
+                                Delete
+                            </button>
+                        </div>
+                    ))
+                )}
+            </main>
         </div>
     );
 }

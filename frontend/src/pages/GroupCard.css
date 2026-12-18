@@ -1,0 +1,74 @@
+
+.group-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: white;
+    border: 1px solid #e9e2f8;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(76, 29, 149, 0.06);
+    transition: 0.3s ease;
+}
+
+.group-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(76, 29, 149, 0.12);
+}
+
+.group-card-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.group-card-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.group-card-details h3 {
+    color: #3b0764;
+    margin: 0 0 7px;
+    font-size: 18px;
+}
+
+.group-card-details p {
+    color: #77718a;
+    margin: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.group-delete-button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.group-delete-button:hover {
+    background: #fecaca;
+}
+
+@media (max-width: 480px) {
+    .group-card {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .group-delete-button {
+        width: 100%;
+    }
+}

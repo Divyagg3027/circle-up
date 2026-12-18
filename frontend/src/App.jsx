@@ -15,30 +15,34 @@ import Expenses from "./pages/Expenses";
 import Events from "./pages/Events";
 import Settings from "./pages/Settings";
 
+import { CircleUpProvider } from "./context/CircleUpContext";
+
 function App() {
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route
-                    path="/"
-                    element={<Navigate to="/login" replace />}
-                />
+        <CircleUpProvider>
+            <BrowserRouter>
+                <Routes>
+                    <Route
+                        path="/"
+                        element={<Navigate to="/login" replace />}
+                    />
 
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/groups" element={<Groups />} />
-                <Route path="/friends" element={<Friends />} />
-                <Route path="/expenses" element={<Expenses />} />
-                <Route path="/events" element={<Events />} />
-                <Route path="/settings" element={<Settings />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/groups" element={<Groups />} />
+                    <Route path="/friends" element={<Friends />} />
+                    <Route path="/expenses" element={<Expenses />} />
+                    <Route path="/events" element={<Events />} />
+                    <Route path="/settings" element={<Settings />} />
 
-                <Route
-                    path="*"
-                    element={<h1>404 - Page Not Found</h1>}
-                />
-            </Routes>
-        </BrowserRouter>
+                    <Route
+                        path="*"
+                        element={<h1>404 - Page Not Found</h1>}
+                    />
+                </Routes>
+            </BrowserRouter>
+        </CircleUpProvider>
     );
 }
 
