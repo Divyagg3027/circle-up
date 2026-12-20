@@ -1,52 +1,43 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import "./Settings.css";
+import { Link, useNavigate } from "react-router-dom";
 
 function Settings() {
+    const navigate = useNavigate();
+
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
+    const [notifications, setNotifications] = useState(true);
+    const [privateAccount, setPrivateAccount] = useState(false);
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
 
-    const [notifications, setNotifications] = useState({
-        groups: true,
-        events: true,
-        expenses: true
-    });
-
-    const [privacy, setPrivacy] = useState({
-        profileVisible: true,
-        locationSharing: false
-    });
-
-    const navigate = useNavigate();
-
-    function handleSaveProfile(e) {
+    function handleProfileUpdate(e) {
         e.preventDefault();
 
-        if (!name.trim() || !email.trim() || !email.includes("@")) {
-            alert("Please enter a valid name and email");
+        if (!name.trim() || !email.trim()) {
+            alert("Please enter your name and email.");
             return;
         }
 
-        alert("Profile saved successfully!");
+        alert("Profile updated successfully!");
     }
 
-    function handleChangePassword(e) {
+    function handlePasswordChange(e) {
         e.preventDefault();
 
         if (!currentPassword || !newPassword) {
-            alert("Please fill both password fields");
+            alert("Please enter both passwords.");
             return;
         }
 
         if (newPassword.length < 6) {
-            alert("New password must contain at least 6 characters");
+            alert("New password must contain at least 6 characters.");
             return;
         }
 
         alert("Password changed successfully!");
+
         setCurrentPassword("");
         setNewPassword("");
     }
@@ -62,155 +53,201 @@ function Settings() {
     }
 
     return (
-        <div className="settings-page">
-            <aside className="settings-sidebar">
-                <h2>CircleUp</h2>
+        <div className="min-h-screen bg-emerald-50 text-gray-900">
 
-                <nav>
-                    <button onClick={() => navigate("/dashboard")}>Dashboard</button>
-                    <button onClick={() => navigate("/groups")}>Groups</button>
-                    <button onClick={() => navigate("/friends")}>Friends</button>
-                    <button onClick={() => navigate("/expenses")}>Expenses</button>
-                    <button onClick={() => navigate("/events")}>Events</button>
-                    <button onClick={() => navigate("/settings")}>Settings</button>
-                </nav>
-            </aside>
+            {/* Header */}
+            <header className="bg-teal-950 px-6 py-5 text-white shadow-md">
+                <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+                    <h1 className="text-2xl font-bold">
+                        CircleUp
+                    </h1>
 
-            <main className="settings-content">
-                <h1>Settings</h1>
-                <p>Manage your CircleUp account and preferences.</p>
+                    <nav className="flex flex-wrap gap-4 text-sm font-medium">
+                        <Link to="/dashboard" className="hover:text-emerald-300">Dashboard</Link>
+                        <Link to="/groups" className="hover:text-emerald-300">Groups</Link>
+                        <Link to="/friends" className="hover:text-emerald-300">Friends</Link>
+                        <Link to="/expenses" className="hover:text-emerald-300">Expenses</Link>
+                        <Link to="/events" className="hover:text-emerald-300">Events</Link>
+                        <Link to="/settings" className="text-emerald-300">Settings</Link>
+                    </nav>
+                </div>
+            </header>
 
-                <section className="settings-section">
-                    <h2>Profile Settings</h2>
+            <main className="mx-auto max-w-4xl px-6 py-10">
 
-                    <form onSubmit={handleSaveProfile}>
-                        <label>Full Name</label>
-                        <input
-                            type="text"
-                            placeholder="Enter your name"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            required
-                        />
+                {/* Heading */}
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold text-teal-950">
+                        Account Settings
+                    </h2>
 
-                        <label>Email Address</label>
-                        <input
-                            type="email"
-                            placeholder="Enter your email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
+                    <p className="mt-2 text-gray-600">
+                        Manage your profile, security and preferences.
+                    </p>
+                </div>
 
-                        <button type="submit">Save Profile</button>
+                {/* Profile section */}
+                <section className="mb-7 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+                    <h3 className="mb-5 text-xl font-bold text-teal-950">
+                        Profile Information
+                    </h3>
+
+                    <form onSubmit={handleProfileUpdate} className="space-y-4">
+
+                        <div>
+                            <label className="mb-1 block text-sm font-semibold text-gray-700">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                placeholder="Enter your name"
+                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-emerald-100"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-1 block text-sm font-semibold text-gray-700">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter your email"
+                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-emerald-100"
+                                required
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="rounded-lg bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800"
+                        >
+                            Save Profile
+                        </button>
                     </form>
                 </section>
 
-                <section className="settings-section">
-                    <h2>Change Password</h2>
+                {/* Password section */}
+                <section className="mb-7 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+                    <h3 className="mb-5 text-xl font-bold text-teal-950">
+                        Change Password
+                    </h3>
 
-                    <form onSubmit={handleChangePassword}>
-                        <label>Current Password</label>
-                        <input
-                            type="password"
-                            value={currentPassword}
-                            onChange={(e) => setCurrentPassword(e.target.value)}
-                            required
-                        />
+                    <form onSubmit={handlePasswordChange} className="space-y-4">
 
-                        <label>New Password</label>
-                        <input
-                            type="password"
-                            value={newPassword}
-                            onChange={(e) => setNewPassword(e.target.value)}
-                            required
-                        />
+                        <div>
+                            <label className="mb-1 block text-sm font-semibold text-gray-700">
+                                Current Password
+                            </label>
 
-                        <button type="submit">Change Password</button>
+                            <input
+                                type="password"
+                                value={currentPassword}
+                                onChange={(e) => setCurrentPassword(e.target.value)}
+                                placeholder="Enter current password"
+                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-1 block text-sm font-semibold text-gray-700">
+                                New Password
+                            </label>
+
+                            <input
+                                type="password"
+                                value={newPassword}
+                                onChange={(e) => setNewPassword(e.target.value)}
+                                placeholder="Enter new password"
+                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600"
+                                required
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="rounded-lg bg-emerald-700 px-6 py-3 font-semibold text-white transition hover:bg-emerald-800"
+                        >
+                            Update Password
+                        </button>
                     </form>
                 </section>
 
-                <section className="settings-section">
-                    <h2>Notification Preferences</h2>
+                {/* Preferences */}
+                <section className="mb-7 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+                    <h3 className="mb-5 text-xl font-bold text-teal-950">
+                        Preferences
+                    </h3>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            checked={notifications.groups}
-                            onChange={(e) =>
-                                setNotifications((previous) => ({
-                                    ...previous,
-                                    groups: e.target.checked
-                                }))
-                            }
-                        />
-                        Group Notifications
-                    </label>
+                    <div className="space-y-5">
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            checked={notifications.events}
-                            onChange={(e) =>
-                                setNotifications((previous) => ({
-                                    ...previous,
-                                    events: e.target.checked
-                                }))
-                            }
-                        />
-                        Event Notifications
-                    </label>
+                        <label className="flex cursor-pointer items-center justify-between gap-4">
+                            <div>
+                                <p className="font-semibold text-gray-800">
+                                    Email Notifications
+                                </p>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            checked={notifications.expenses}
-                            onChange={(e) =>
-                                setNotifications((previous) => ({
-                                    ...previous,
-                                    expenses: e.target.checked
-                                }))
-                            }
-                        />
-                        Expense Notifications
-                    </label>
+                                <p className="text-sm text-gray-500">
+                                    Receive updates about your groups and events.
+                                </p>
+                            </div>
+
+                            <input
+                                type="checkbox"
+                                checked={notifications}
+                                onChange={(e) => setNotifications(e.target.checked)}
+                                className="h-5 w-5 accent-teal-700"
+                            />
+                        </label>
+
+                        <hr className="border-gray-200" />
+
+                        <label className="flex cursor-pointer items-center justify-between gap-4">
+                            <div>
+                                <p className="font-semibold text-gray-800">
+                                    Private Account
+                                </p>
+
+                                <p className="text-sm text-gray-500">
+                                    Keep your profile private.
+                                </p>
+                            </div>
+
+                            <input
+                                type="checkbox"
+                                checked={privateAccount}
+                                onChange={(e) => setPrivateAccount(e.target.checked)}
+                                className="h-5 w-5 accent-teal-700"
+                            />
+                        </label>
+                    </div>
                 </section>
 
-                <section className="settings-section">
-                    <h2>Privacy Settings</h2>
+                {/* Logout */}
+                <section className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm">
+                    <h3 className="text-xl font-bold text-gray-900">
+                        Logout
+                    </h3>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            checked={privacy.profileVisible}
-                            onChange={(e) =>
-                                setPrivacy((previous) => ({
-                                    ...previous,
-                                    profileVisible: e.target.checked
-                                }))
-                            }
-                        />
-                        Make my profile visible
-                    </label>
+                    <p className="mt-2 text-sm text-gray-600">
+                        Sign out of your CircleUp account.
+                    </p>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            checked={privacy.locationSharing}
-                            onChange={(e) =>
-                                setPrivacy((previous) => ({
-                                    ...previous,
-                                    locationSharing: e.target.checked
-                                }))
-                            }
-                        />
-                        Allow location sharing
-                    </label>
+                    <button
+                        onClick={handleLogout}
+                        className="mt-5 rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-700"
+                    >
+                        Logout
+                    </button>
                 </section>
 
-                <button className="logout-button" onClick={handleLogout}>
-                    Logout
-                </button>
             </main>
         </div>
     );
