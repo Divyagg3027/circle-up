@@ -5,14 +5,15 @@ import { Link, useNavigate } from "react-router-dom";
 function Settings() {
     const navigate = useNavigate();
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
+    const [name, setName] = useState("CircleUp User");
+    const [email, setEmail] = useState("user@example.com");
     const [notifications, setNotifications] = useState(true);
+    const [emailUpdates, setEmailUpdates] = useState(false);
     const [privateAccount, setPrivateAccount] = useState(false);
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
 
-    function handleProfileUpdate(e) {
+    function handleProfileSave(e) {
         e.preventDefault();
 
         if (!name.trim() || !email.trim()) {
@@ -27,7 +28,7 @@ function Settings() {
         e.preventDefault();
 
         if (!currentPassword || !newPassword) {
-            alert("Please enter both passwords.");
+            alert("Please enter both password fields.");
             return;
         }
 
@@ -36,7 +37,7 @@ function Settings() {
             return;
         }
 
-        alert("Password changed successfully!");
+        alert("Demo only: Password change is not connected to a backend.");
 
         setCurrentPassword("");
         setNewPassword("");
@@ -53,161 +54,256 @@ function Settings() {
     }
 
     return (
-        <div className="min-h-screen bg-emerald-50 text-gray-900">
+        <div className="min-h-screen bg-[#edf7f3] text-gray-800 md:flex">
 
-            {/* Header */}
-            <header className="bg-teal-950 px-6 py-5 text-white shadow-md">
-                <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-                    <h1 className="text-2xl font-bold">
+            {/* Sidebar */}
+            <aside className="flex w-full flex-col bg-[#073b35] px-5 py-6 text-white md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0">
+
+                <Link to="/dashboard" className="mb-9 flex items-center gap-2">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400 text-xl text-emerald-950">
+                        ◉
+                    </span>
+
+                    <span className="text-2xl font-extrabold">
                         CircleUp
-                    </h1>
+                    </span>
+                </Link>
 
-                    <nav className="flex flex-wrap gap-4 text-sm font-medium">
-                        <Link to="/dashboard" className="hover:text-emerald-300">Dashboard</Link>
-                        <Link to="/groups" className="hover:text-emerald-300">Groups</Link>
-                        <Link to="/friends" className="hover:text-emerald-300">Friends</Link>
-                        <Link to="/expenses" className="hover:text-emerald-300">Expenses</Link>
-                        <Link to="/events" className="hover:text-emerald-300">Events</Link>
-                        <Link to="/settings" className="text-emerald-300">Settings</Link>
-                    </nav>
-                </div>
-            </header>
+                <p className="mb-3 text-xs font-bold uppercase tracking-widest text-emerald-300">
+                    Workspace
+                </p>
 
-            <main className="mx-auto max-w-4xl px-6 py-10">
+                <nav className="grid grid-cols-3 gap-2 md:flex md:flex-col">
+                    {[
+                        { name: "Home", icon: "🏠", link: "/dashboard" },
+                        { name: "My Groups", icon: "👥", link: "/groups" },
+                        { name: "Events", icon: "📅", link: "/events" },
+                        { name: "Friends", icon: "🤝", link: "/friends" },
+                        { name: "Expenses", icon: "💳", link: "/expenses" },
+                        { name: "Settings", icon: "⚙️", link: "/settings" }
+                    ].map((item) => (
+                        <Link
+                            key={item.name}
+                            to={item.link}
+                            className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                                item.name === "Settings"
+                                    ? "bg-emerald-400 text-emerald-950"
+                                    : "text-emerald-100 hover:bg-white/10"
+                            }`}
+                        >
+                            <span>{item.icon}</span>
+                            {item.name}
+                        </Link>
+                    ))}
+                </nav>
 
-                {/* Heading */}
-                <div className="mb-8">
-                    <h2 className="text-3xl font-bold text-teal-950">
-                        Account Settings
-                    </h2>
+                <div className="mt-auto hidden rounded-2xl border border-emerald-300/20 bg-emerald-300/10 p-5 md:block">
+                    <div className="text-3xl">🌿</div>
 
-                    <p className="mt-2 text-gray-600">
-                        Manage your profile, security and preferences.
+                    <h3 className="mt-3 font-bold text-emerald-300">
+                        Your Space
+                    </h3>
+
+                    <p className="mt-2 text-xs leading-5 text-emerald-100">
+                        Manage your account and make CircleUp yours.
                     </p>
                 </div>
+            </aside>
 
-                {/* Profile section */}
-                <section className="mb-7 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-                    <h3 className="mb-5 text-xl font-bold text-teal-950">
-                        Profile Information
-                    </h3>
+            {/* Main content */}
+            <main className="min-w-0 flex-1 px-5 py-6 sm:px-8 lg:px-10">
 
-                    <form onSubmit={handleProfileUpdate} className="space-y-4">
+                {/* Header */}
+                <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+                            ACCOUNT CONTROL
+                        </p>
 
-                        <div>
-                            <label className="mb-1 block text-sm font-semibold text-gray-700">
-                                Full Name
-                            </label>
+                        <h1 className="mt-2 text-3xl font-extrabold text-[#073b35]">
+                            Settings
+                        </h1>
 
-                            <input
-                                type="text"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                placeholder="Enter your name"
-                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-emerald-100"
-                                required
-                            />
+                        <p className="mt-2 text-sm text-gray-500">
+                            Personalise your account and manage your preferences.
+                        </p>
+                    </div>
+
+                    <Link
+                        to="/dashboard"
+                        className="rounded-xl border border-emerald-200 bg-white px-5 py-3 text-sm font-bold text-emerald-900 shadow-sm hover:bg-emerald-50"
+                    >
+                        ← Dashboard
+                    </Link>
+                </header>
+
+                {/* Profile banner */}
+                <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-[#073b35] to-emerald-700 p-7 text-white shadow-lg sm:p-9">
+
+                    <div className="relative z-10 flex flex-wrap items-center gap-6">
+                        <div className="flex h-20 w-20 items-center justify-center rounded-3xl border-4 border-white/30 bg-emerald-300 text-4xl font-extrabold text-emerald-950">
+                            {name.charAt(0).toUpperCase()}
                         </div>
 
                         <div>
-                            <label className="mb-1 block text-sm font-semibold text-gray-700">
-                                Email Address
-                            </label>
+                            <p className="text-sm font-medium text-emerald-200">
+                                YOUR CIRCLEUP ACCOUNT
+                            </p>
 
-                            <input
-                                type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder="Enter your email"
-                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-emerald-100"
-                                required
-                            />
+                            <h2 className="mt-2 text-2xl font-extrabold">
+                                {name}
+                            </h2>
+
+                            <p className="mt-1 text-sm text-emerald-100">
+                                {email}
+                            </p>
                         </div>
+                    </div>
 
-                        <button
-                            type="submit"
-                            className="rounded-lg bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800"
-                        >
-                            Save Profile
-                        </button>
-                    </form>
+                    <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full border-[35px] border-white/10" />
                 </section>
 
-                {/* Password section */}
-                <section className="mb-7 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-                    <h3 className="mb-5 text-xl font-bold text-teal-950">
-                        Change Password
-                    </h3>
+                <div className="grid items-start gap-7 xl:grid-cols-2">
 
-                    <form onSubmit={handlePasswordChange} className="space-y-4">
+                    {/* Profile settings */}
+                    <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
 
-                        <div>
-                            <label className="mb-1 block text-sm font-semibold text-gray-700">
-                                Current Password
-                            </label>
-
-                            <input
-                                type="password"
-                                value={currentPassword}
-                                onChange={(e) => setCurrentPassword(e.target.value)}
-                                placeholder="Enter current password"
-                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600"
-                                required
-                            />
-                        </div>
-
-                        <div>
-                            <label className="mb-1 block text-sm font-semibold text-gray-700">
-                                New Password
-                            </label>
-
-                            <input
-                                type="password"
-                                value={newPassword}
-                                onChange={(e) => setNewPassword(e.target.value)}
-                                placeholder="Enter new password"
-                                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-teal-600"
-                                required
-                            />
-                        </div>
-
-                        <button
-                            type="submit"
-                            className="rounded-lg bg-emerald-700 px-6 py-3 font-semibold text-white transition hover:bg-emerald-800"
-                        >
-                            Update Password
-                        </button>
-                    </form>
-                </section>
-
-                {/* Preferences */}
-                <section className="mb-7 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-                    <h3 className="mb-5 text-xl font-bold text-teal-950">
-                        Preferences
-                    </h3>
-
-                    <div className="space-y-5">
-
-                        <label className="flex cursor-pointer items-center justify-between gap-4">
-                            <div>
-                                <p className="font-semibold text-gray-800">
-                                    Email Notifications
-                                </p>
-
-                                <p className="text-sm text-gray-500">
-                                    Receive updates about your groups and events.
-                                </p>
+                        <div className="mb-6 flex items-center gap-3">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">
+                                👤
                             </div>
 
-                            <input
-                                type="checkbox"
-                                checked={notifications}
-                                onChange={(e) => setNotifications(e.target.checked)}
-                                className="h-5 w-5 accent-teal-700"
-                            />
-                        </label>
+                            <div>
+                                <h2 className="font-extrabold text-[#073b35]">
+                                    Profile Information
+                                </h2>
 
-                        <hr className="border-gray-200" />
+                                <p className="text-xs text-gray-500">
+                                    Manage your personal details
+                                </p>
+                            </div>
+                        </div>
+
+                        <form onSubmit={handleProfileSave} className="space-y-5">
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                                    required
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="w-full rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white transition hover:bg-emerald-800"
+                            >
+                                Save Profile
+                            </button>
+                        </form>
+                    </section>
+
+                    {/* Notification preferences */}
+                    <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+
+                        <div className="mb-6 flex items-center gap-3">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">
+                                🔔
+                            </div>
+
+                            <div>
+                                <h2 className="font-extrabold text-[#073b35]">
+                                    Notifications
+                                </h2>
+
+                                <p className="text-xs text-gray-500">
+                                    Choose what updates you receive
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="space-y-5">
+
+                            <label className="flex cursor-pointer items-center justify-between gap-4">
+                                <div>
+                                    <p className="font-semibold text-gray-800">
+                                        App Notifications
+                                    </p>
+
+                                    <p className="mt-1 text-xs text-gray-500">
+                                        Updates about groups and events
+                                    </p>
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    checked={notifications}
+                                    onChange={(e) => setNotifications(e.target.checked)}
+                                    className="h-5 w-5 accent-emerald-700"
+                                />
+                            </label>
+
+                            <div className="border-t border-gray-100" />
+
+                            <label className="flex cursor-pointer items-center justify-between gap-4">
+                                <div>
+                                    <p className="font-semibold text-gray-800">
+                                        Email Updates
+                                    </p>
+
+                                    <p className="mt-1 text-xs text-gray-500">
+                                        Receive updates through email
+                                    </p>
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    checked={emailUpdates}
+                                    onChange={(e) => setEmailUpdates(e.target.checked)}
+                                    className="h-5 w-5 accent-emerald-700"
+                                />
+                            </label>
+                        </div>
+                    </section>
+
+                    {/* Privacy settings */}
+                    <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+
+                        <div className="mb-6 flex items-center gap-3">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-2xl">
+                                🔒
+                            </div>
+
+                            <div>
+                                <h2 className="font-extrabold text-[#073b35]">
+                                    Privacy
+                                </h2>
+
+                                <p className="text-xs text-gray-500">
+                                    Control your account visibility
+                                </p>
+                            </div>
+                        </div>
 
                         <label className="flex cursor-pointer items-center justify-between gap-4">
                             <div>
@@ -215,8 +311,8 @@ function Settings() {
                                     Private Account
                                 </p>
 
-                                <p className="text-sm text-gray-500">
-                                    Keep your profile private.
+                                <p className="mt-1 text-xs text-gray-500">
+                                    Keep your profile private
                                 </p>
                             </div>
 
@@ -224,29 +320,103 @@ function Settings() {
                                 type="checkbox"
                                 checked={privateAccount}
                                 onChange={(e) => setPrivateAccount(e.target.checked)}
-                                className="h-5 w-5 accent-teal-700"
+                                className="h-5 w-5 accent-emerald-700"
                             />
                         </label>
+
+                        <div className="mt-5 rounded-xl bg-emerald-50 p-4">
+                            <p className="text-xs leading-5 text-gray-600">
+                                These privacy preferences are currently stored
+                                only in the page state. Backend integration is
+                                needed to enforce account privacy.
+                            </p>
+                        </div>
+                    </section>
+
+                    {/* Security settings */}
+                    <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+
+                        <div className="mb-6 flex items-center gap-3">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-100 text-2xl">
+                                🛡️
+                            </div>
+
+                            <div>
+                                <h2 className="font-extrabold text-[#073b35]">
+                                    Account Security
+                                </h2>
+
+                                <p className="text-xs text-gray-500">
+                                    Change your password
+                                </p>
+                            </div>
+                        </div>
+
+                        <form onSubmit={handlePasswordChange} className="space-y-4">
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Current Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    value={currentPassword}
+                                    onChange={(e) => setCurrentPassword(e.target.value)}
+                                    placeholder="Enter current password"
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    New Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
+                                    placeholder="Enter new password"
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="w-full rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white transition hover:bg-emerald-800"
+                            >
+                                Update Password
+                            </button>
+                        </form>
+                    </section>
+                </div>
+
+                {/* Logout section */}
+                <section className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-red-100 bg-white p-6 shadow-sm">
+
+                    <div>
+                        <h2 className="font-extrabold text-gray-900">
+                            Sign Out
+                        </h2>
+
+                        <p className="mt-1 text-sm text-gray-500">
+                            Leave your CircleUp account on this device.
+                        </p>
                     </div>
-                </section>
-
-                {/* Logout */}
-                <section className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm">
-                    <h3 className="text-xl font-bold text-gray-900">
-                        Logout
-                    </h3>
-
-                    <p className="mt-2 text-sm text-gray-600">
-                        Sign out of your CircleUp account.
-                    </p>
 
                     <button
+                        type="button"
                         onClick={handleLogout}
-                        className="mt-5 rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-700"
+                        className="rounded-xl bg-red-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-700"
                     >
-                        Logout
+                        Logout →
                     </button>
                 </section>
+
+                <footer className="py-8 text-center text-xs text-gray-400">
+                    © 2026 CircleUp. Your community, your space.
+                </footer>
 
             </main>
         </div>

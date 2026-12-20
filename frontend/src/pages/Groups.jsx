@@ -12,26 +12,21 @@ function Groups() {
     function handleCreateGroup(e) {
         e.preventDefault();
 
-        if (!groupName.trim() || !description.trim()) {
-            alert("Please fill all the fields");
+        if (!groupName.trim()) {
+            alert("Please enter a group name.");
             return;
         }
 
         const newGroup = {
             id: Date.now(),
             name: groupName.trim(),
-            description: description.trim()
+            description: description.trim(),
         };
 
-        setGroups((previousGroups) => [
-            ...previousGroups,
-            newGroup
-        ]);
+        setGroups((previousGroups) => [...previousGroups, newGroup]);
 
         setGroupName("");
         setDescription("");
-
-        alert("Group created successfully!");
     }
 
     function handleDeleteGroup(id) {
@@ -47,182 +42,239 @@ function Groups() {
     }
 
     return (
-        <div className="min-h-screen bg-orange-50 text-stone-800">
+        <div className="min-h-screen bg-[#fff8f3] md:flex">
 
-            {/* Header */}
-            <header className="bg-stone-900 px-6 py-6 text-white">
-                <h1 className="text-3xl font-bold">
-                    CircleUp - Groups
-                </h1>
+            {/* Sidebar */}
+            <aside className="flex w-full flex-col bg-[#29203d] p-5 text-white md:min-h-screen md:w-64 md:shrink-0">
 
-                <p className="mt-2 text-stone-300">
-                    Create and manage your friend groups.
+                <Link to="/dashboard" className="mb-8 flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-400 text-2xl font-bold text-[#29203d]">
+                        ◉
+                    </div>
+                    <h1 className="text-2xl font-extrabold">CircleUp</h1>
+                </Link>
+
+                <p className="mb-3 px-3 text-xs font-bold uppercase tracking-widest text-gray-500">
+                    Workspace
                 </p>
-            </header>
 
-            {/* Navigation */}
-            <nav className="flex flex-wrap gap-3 bg-white px-6 py-4 shadow-sm">
-                <Link to="/dashboard" className="rounded-lg px-4 py-2 font-medium hover:bg-orange-100">
-                    Dashboard
-                </Link>
+                <nav className="flex gap-2 overflow-x-auto md:flex-col">
+                    <Link to="/dashboard" className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-400 transition hover:bg-white/10 hover:text-white">
+                        <span>⌂</span> Dashboard
+                    </Link>
 
-                <Link to="/groups" className="rounded-lg bg-orange-500 px-4 py-2 font-semibold text-white">
-                    Groups
-                </Link>
+                    <Link to="/groups" className="flex shrink-0 items-center gap-3 rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white">
+                        <span>◉</span> Groups
+                    </Link>
 
-                <Link to="/friends" className="rounded-lg px-4 py-2 font-medium hover:bg-orange-100">
-                    Friends
-                </Link>
+                    <Link to="/friends" className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-400 transition hover:bg-white/10 hover:text-white">
+                        <span>♧</span> Friends
+                    </Link>
 
-                <Link to="/expenses" className="rounded-lg px-4 py-2 font-medium hover:bg-orange-100">
-                    Expenses
-                </Link>
+                    <Link to="/expenses" className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-400 transition hover:bg-white/10 hover:text-white">
+                        <span>₹</span> Expenses
+                    </Link>
 
-                <Link to="/events" className="rounded-lg px-4 py-2 font-medium hover:bg-orange-100">
-                    Events
-                </Link>
+                    <Link to="/events" className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-400 transition hover:bg-white/10 hover:text-white">
+                        <span>▦</span> Events
+                    </Link>
 
-                <Link to="/settings" className="rounded-lg px-4 py-2 font-medium hover:bg-orange-100">
-                    Settings
-                </Link>
-            </nav>
+                    <Link to="/settings" className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-400 transition hover:bg-white/10 hover:text-white">
+                        <span>⚙</span> Settings
+                    </Link>
+                </nav>
 
-            {/* Main Content */}
-            <main className="mx-auto max-w-6xl px-5 py-10">
+                <div className="mt-auto hidden rounded-2xl bg-orange-400/10 p-4 md:block">
+                    <p className="font-bold text-orange-300">
+                        Better together!
+                    </p>
+                    <p className="mt-2 text-xs leading-5 text-gray-400">
+                        Create groups and bring your friends together.
+                    </p>
+                </div>
+            </aside>
 
-                {/* Page Heading */}
-                <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            {/* Main content */}
+            <main className="min-w-0 flex-1 p-5 sm:p-8 lg:p-10">
+
+                {/* Header */}
+                <header className="mb-9 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 className="text-3xl font-bold text-stone-900">
+                        <p className="text-sm font-medium text-gray-500">
+                            Manage your community
+                        </p>
+                        <h2 className="mt-1 text-3xl font-extrabold text-[#29203d]">
                             My Groups
                         </h2>
-
-                        <p className="mt-2 text-stone-600">
-                            Organize your friends and activities.
+                        <p className="mt-2 text-sm text-gray-500">
+                            Create groups and organise your favourite people.
                         </p>
                     </div>
 
-                    <div className="rounded-xl bg-orange-200 px-5 py-3 text-orange-950">
-                        Total Groups: <strong>{groups.length}</strong>
-                    </div>
-                </div>
+                    <Link
+                        to="/dashboard"
+                        className="rounded-xl border border-orange-200 bg-white px-5 py-3 text-sm font-bold text-orange-800 transition hover:bg-orange-50"
+                    >
+                        ← Dashboard
+                    </Link>
+                </header>
 
-                {/* Create Group Form */}
-                <section className="mb-10 rounded-2xl bg-white p-6 shadow-md sm:p-8">
+                {/* Create group form */}
+                <section className="mb-9 rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8">
 
-                    <h3 className="mb-6 text-xl font-bold text-stone-900">
-                        Create a New Group
-                    </h3>
-
-                    <form onSubmit={handleCreateGroup} className="space-y-5">
+                    <div className="mb-6 flex items-center gap-4">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-2xl">
+                            ✨
+                        </div>
 
                         <div>
-                            <label className="mb-2 block font-semibold text-stone-700">
+                            <h3 className="text-xl font-extrabold text-[#29203d]">
+                                Create a New Group
+                            </h3>
+                            <p className="mt-1 text-sm text-gray-500">
+                                Start a new circle with your friends.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form onSubmit={handleCreateGroup} className="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+                        <div>
+                            <label className="mb-2 block text-sm font-bold text-gray-700">
                                 Group Name
                             </label>
 
                             <input
                                 type="text"
-                                placeholder="Enter group name"
                                 value={groupName}
                                 onChange={(e) => setGroupName(e.target.value)}
-                                className="w-full rounded-lg border border-stone-300 px-4 py-3 text-stone-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-                                required
+                                placeholder="e.g. College Friends"
+                                className="w-full rounded-xl border border-orange-100 bg-orange-50/40 px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
                             />
                         </div>
 
                         <div>
-                            <label className="mb-2 block font-semibold text-stone-700">
+                            <label className="mb-2 block text-sm font-bold text-gray-700">
                                 Description
                             </label>
 
-                            <textarea
-                                placeholder="Enter group description"
+                            <input
+                                type="text"
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
-                                rows="3"
-                                className="w-full rounded-lg border border-stone-300 px-4 py-3 text-stone-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-                                required
+                                placeholder="What is this group about?"
+                                className="w-full rounded-xl border border-orange-100 bg-orange-50/40 px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
                             />
                         </div>
 
-                        <button
-                            type="submit"
-                            className="rounded-lg bg-orange-600 px-6 py-3 font-semibold text-white transition hover:bg-orange-700"
-                        >
-                            Create Group
-                        </button>
-
+                        <div className="md:col-span-2">
+                            <button
+                                type="submit"
+                                className="rounded-xl bg-orange-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600"
+                            >
+                                + Create Group
+                            </button>
+                        </div>
                     </form>
                 </section>
 
-                {/* Group Display */}
-                <section>
+                {/* Group summary */}
+                <section className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className="rounded-2xl bg-orange-100 p-5">
+                        <p className="text-sm font-semibold text-orange-800">
+                            Total Groups
+                        </p>
+                        <h3 className="mt-2 text-3xl font-extrabold text-[#29203d]">
+                            {groups.length}
+                        </h3>
+                    </div>
 
-                    <h3 className="mb-5 text-2xl font-bold text-stone-900">
-                        Your Groups
-                    </h3>
+                    <div className="rounded-2xl bg-rose-100 p-5">
+                        <p className="text-sm font-semibold text-rose-800">
+                            Your Community
+                        </p>
+                        <h3 className="mt-2 text-xl font-extrabold text-[#29203d]">
+                            Growing Together
+                        </h3>
+                    </div>
+
+                    <div className="rounded-2xl bg-amber-100 p-5">
+                        <p className="text-sm font-semibold text-amber-800">
+                            Group Status
+                        </p>
+                        <h3 className="mt-2 text-xl font-extrabold text-[#29203d]">
+                            Active
+                        </h3>
+                    </div>
+                </section>
+
+                {/* Groups list */}
+                <section>
+                    <div className="mb-5 flex items-center justify-between">
+                        <h3 className="text-xl font-extrabold text-[#29203d]">
+                            All Groups
+                        </h3>
+                        <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-800">
+                            {groups.length} Groups
+                        </span>
+                    </div>
 
                     {groups.length === 0 ? (
-
-                        <div className="rounded-2xl border-2 border-dashed border-orange-300 bg-white p-10 text-center">
-                            <h4 className="text-xl font-bold text-stone-800">
-                                No Groups Yet
+                        <div className="rounded-3xl border-2 border-dashed border-orange-200 bg-white px-5 py-16 text-center">
+                            <div className="text-5xl">👥</div>
+                            <h4 className="mt-5 text-xl font-extrabold text-[#29203d]">
+                                No groups created yet
                             </h4>
-
-                            <p className="mt-2 text-stone-600">
-                                Create your first group to get started.
+                            <p className="mt-2 text-sm text-gray-500">
+                                Create your first group to get started!
                             </p>
                         </div>
-
                     ) : (
-
-                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-
-                            {groups.map((group) => (
-
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                            {groups.map((group, index) => (
                                 <div
                                     key={group.id}
-                                    className="flex items-start justify-between gap-4 rounded-2xl border-l-4 border-orange-500 bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-lg"
+                                    className="group rounded-2xl border border-orange-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                                 >
-
-                                    <div className="flex items-start gap-4">
-
-                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-xl font-bold text-orange-700">
-                                            {group.name.charAt(0).toUpperCase()}
+                                    <div className="flex items-start justify-between">
+                                        <div className={`flex h-12 w-12 items-center justify-center rounded-2xl text-2xl ${
+                                            index % 3 === 0
+                                                ? "bg-orange-100"
+                                                : index % 3 === 1
+                                                ? "bg-rose-100"
+                                                : "bg-amber-100"
+                                        }`}>
+                                            👥
                                         </div>
 
-                                        <div>
-                                            <h4 className="text-lg font-bold text-stone-900">
-                                                {group.name}
-                                            </h4>
-
-                                            <p className="mt-2 text-sm text-stone-600">
-                                                {group.description}
-                                            </p>
-                                        </div>
-
+                                        <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
+                                            Active
+                                        </span>
                                     </div>
 
-                                    <button
-                                        onClick={() => handleDeleteGroup(group.id)}
-                                        className="shrink-0 rounded-lg bg-red-100 px-3 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-200"
-                                    >
-                                        Delete
-                                    </button>
+                                    <h4 className="mt-5 text-lg font-extrabold text-[#29203d]">
+                                        {group.name}
+                                    </h4>
 
+                                    <p className="mt-2 min-h-10 text-sm leading-5 text-gray-500">
+                                        {group.description || "No description added."}
+                                    </p>
+
+                                    <div className="mt-5 border-t border-gray-100 pt-4">
+                                        <button
+                                            onClick={() => handleDeleteGroup(group.id)}
+                                            className="text-sm font-bold text-red-500 transition hover:text-red-700"
+                                        >
+                                            Delete Group
+                                        </button>
+                                    </div>
                                 </div>
-
                             ))}
-
                         </div>
-
                     )}
-
                 </section>
 
             </main>
-
         </div>
     );
 }

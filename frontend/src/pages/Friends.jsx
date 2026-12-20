@@ -14,7 +14,7 @@ function Friends() {
         e.preventDefault();
 
         if (!name.trim() || !email.trim()) {
-            alert("Please fill all the fields");
+            alert("Please enter your friend's name and email.");
             return;
         }
 
@@ -31,11 +31,9 @@ function Friends() {
 
         setName("");
         setEmail("");
-
-        alert("Friend added successfully!");
     }
 
-    function handleRemoveFriend(id) {
+    function handleDeleteFriend(id) {
         const confirmDelete = window.confirm(
             "Are you sure you want to remove this friend?"
         );
@@ -48,194 +46,307 @@ function Friends() {
     }
 
     const filteredFriends = friends.filter((friend) =>
-        friend.name.toLowerCase().includes(search.toLowerCase()) ||
-        friend.email.toLowerCase().includes(search.toLowerCase())
+        `${friend.name} ${friend.email}`
+            .toLowerCase()
+            .includes(search.toLowerCase())
     );
 
+    const avatarColors = [
+        "bg-rose-200 text-rose-800",
+        "bg-violet-200 text-violet-800",
+        "bg-orange-200 text-orange-800",
+        "bg-blue-200 text-blue-800",
+        "bg-fuchsia-200 text-fuchsia-800",
+        "bg-emerald-200 text-emerald-800"
+    ];
+
     return (
-        <div className="min-h-screen bg-violet-50 text-slate-800">
+        <div className="min-h-screen bg-[#fff5f8] text-gray-800 md:flex">
 
-            {/* Header */}
-            <header className="bg-indigo-950 px-6 py-6 text-white">
-                <h1 className="text-3xl font-bold">
-                    CircleUp - Friends
-                </h1>
-                <p className="mt-2 text-indigo-200">
-                    Stay connected with your friends.
+            {/* Sidebar */}
+            <aside className="flex w-full flex-col bg-white px-5 py-6 shadow-sm md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0">
+
+                <Link to="/dashboard" className="mb-9 flex items-center gap-2">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-700 text-xl text-white">
+                        ◉
+                    </span>
+                    <span className="text-2xl font-extrabold text-indigo-950">
+                        CircleUp
+                    </span>
+                </Link>
+
+                <p className="mb-3 text-xs font-bold uppercase tracking-widest text-gray-400">
+                    Menu
                 </p>
-            </header>
 
-            {/* Navigation */}
-            <nav className="flex flex-wrap gap-3 bg-white px-6 py-4 shadow-sm">
-                <Link to="/dashboard" className="rounded-lg px-4 py-2 font-medium hover:bg-violet-100">
-                    Dashboard
-                </Link>
-                <Link to="/groups" className="rounded-lg px-4 py-2 font-medium hover:bg-violet-100">
-                    Groups
-                </Link>
-                <Link to="/friends" className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white">
-                    Friends
-                </Link>
-                <Link to="/expenses" className="rounded-lg px-4 py-2 font-medium hover:bg-violet-100">
-                    Expenses
-                </Link>
-                <Link to="/events" className="rounded-lg px-4 py-2 font-medium hover:bg-violet-100">
-                    Events
-                </Link>
-                <Link to="/settings" className="rounded-lg px-4 py-2 font-medium hover:bg-violet-100">
-                    Settings
-                </Link>
-            </nav>
+                <nav className="grid grid-cols-3 gap-2 md:flex md:flex-col">
+                    {[
+                        { name: "Home", icon: "🏠", link: "/dashboard" },
+                        { name: "My Groups", icon: "👥", link: "/groups" },
+                        { name: "Events", icon: "📅", link: "/events" },
+                        { name: "Friends", icon: "🤝", link: "/friends" },
+                        { name: "Expenses", icon: "💳", link: "/expenses" },
+                        { name: "Settings", icon: "⚙️", link: "/settings" }
+                    ].map((item) => (
+                        <Link
+                            key={item.name}
+                            to={item.link}
+                            className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                                item.name === "Friends"
+                                    ? "bg-fuchsia-100 text-fuchsia-800"
+                                    : "text-gray-600 hover:bg-fuchsia-50 hover:text-fuchsia-800"
+                            }`}
+                        >
+                            <span>{item.icon}</span>
+                            {item.name}
+                        </Link>
+                    ))}
+                </nav>
 
-            {/* Main Content */}
-            <main className="mx-auto max-w-6xl px-5 py-10">
+                <div className="mt-auto hidden rounded-2xl bg-gradient-to-br from-fuchsia-700 to-rose-600 p-5 text-white md:block">
+                    <div className="text-3xl">💗</div>
+                    <h3 className="mt-3 font-bold">Good Friends, Great Memories</h3>
+                    <p className="mt-2 text-xs leading-5 text-pink-100">
+                        Every connection makes life more meaningful.
+                    </p>
+                </div>
+            </aside>
+
+            {/* Main content */}
+            <main className="min-w-0 flex-1 px-5 py-6 sm:px-8 lg:px-10">
+
+                {/* Top bar */}
+                <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+                    <input
+                        type="search"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Find a friend by name or email..."
+                        className="w-full max-w-xl rounded-full border border-rose-100 bg-white px-5 py-3 text-sm text-gray-800 shadow-sm outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-pink-100"
+                    />
+
+                    <Link
+                        to="/settings"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-fuchsia-200 font-bold text-fuchsia-900"
+                    >
+                        D
+                    </Link>
+                </div>
 
                 {/* Heading */}
-                <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <section className="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 className="text-3xl font-bold text-indigo-950">
-                            My Friends
-                        </h2>
-                        <p className="mt-2 text-slate-600">
-                            Manage your CircleUp connections.
+                        <p className="text-sm font-bold uppercase tracking-widest text-fuchsia-600">
+                            YOUR CIRCLE
+                        </p>
+
+                        <h1 className="mt-2 text-3xl font-extrabold text-gray-900">
+                            Friends & Connections
+                        </h1>
+
+                        <p className="mt-2 text-sm text-gray-500">
+                            Keep your favourite people close.
                         </p>
                     </div>
 
-                    <div className="rounded-xl bg-violet-200 px-5 py-3 text-violet-950">
-                        Total Friends: <strong>{friends.length}</strong>
+                    <div className="rounded-2xl border border-rose-100 bg-white px-6 py-4 shadow-sm">
+                        <p className="text-xs font-semibold text-gray-500">
+                            Total Friends
+                        </p>
+                        <p className="mt-1 text-3xl font-extrabold text-fuchsia-700">
+                            {friends.length}
+                        </p>
                     </div>
-                </div>
+                </section>
 
-                {/* Add Friend Form */}
-                <section className="mb-10 rounded-2xl bg-white p-6 shadow-md sm:p-8">
+                {/* Unique welcome banner */}
+                <section className="relative mb-9 overflow-hidden rounded-3xl bg-gradient-to-r from-rose-600 via-fuchsia-600 to-purple-700 p-8 text-white shadow-lg sm:p-10">
 
-                    <h3 className="mb-6 text-xl font-bold text-indigo-950">
-                        Add a New Friend
-                    </h3>
+                    <div className="relative z-10 max-w-lg">
+                        <span className="rounded-full bg-white/20 px-4 py-2 text-xs font-bold tracking-wider text-white">
+                            CONNECTIONS THAT MATTER
+                        </span>
 
-                    <form onSubmit={handleAddFriend} className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
+                            Life is better with friends. 💕
+                        </h2>
 
-                        <div>
-                            <label className="mb-2 block font-semibold text-slate-700">
-                                Friend Name
-                            </label>
+                        <p className="mt-3 text-sm leading-6 text-pink-100">
+                            Grow your circle, stay connected and make
+                            every moment special with the people you love.
+                        </p>
 
-                            <input
-                                type="text"
-                                placeholder="Enter friend name"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                                required
-                            />
+                        <a
+                            href="#add-friend"
+                            className="mt-6 inline-block rounded-full bg-white px-6 py-3 text-sm font-bold text-fuchsia-800 transition hover:bg-pink-100"
+                        >
+                            + Add a Friend
+                        </a>
+                    </div>
+
+                    <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full border-[35px] border-white/10" />
+                    <div className="absolute bottom-5 right-12 hidden text-7xl sm:block">
+                        🫂
+                    </div>
+                </section>
+
+                <div className="grid items-start gap-8 xl:grid-cols-3">
+
+                    {/* Add friend form */}
+                    <section
+                        id="add-friend"
+                        className="rounded-2xl border border-rose-100 bg-white p-6 shadow-sm"
+                    >
+                        <div className="mb-6 flex items-center gap-3">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-100 text-2xl">
+                                💌
+                            </div>
+
+                            <div>
+                                <h2 className="font-extrabold text-gray-900">
+                                    New Connection
+                                </h2>
+                                <p className="text-xs text-gray-500">
+                                    Add someone to your circle
+                                </p>
+                            </div>
                         </div>
 
-                        <div>
-                            <label className="mb-2 block font-semibold text-slate-700">
-                                Email Address
-                            </label>
+                        <form onSubmit={handleAddFriend} className="space-y-5">
 
-                            <input
-                                type="email"
-                                placeholder="Enter email address"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                                required
-                            />
-                        </div>
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Friend's Name
+                                </label>
 
-                        <div className="md:col-span-2">
+                                <input
+                                    type="text"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    placeholder="Enter full name"
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-pink-100"
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="friend@example.com"
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-pink-100"
+                                    required
+                                />
+                            </div>
+
                             <button
                                 type="submit"
-                                className="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-700"
+                                className="w-full rounded-xl bg-fuchsia-700 px-5 py-3 font-bold text-white shadow-sm transition hover:bg-fuchsia-800"
                             >
-                                Add Friend
+                                + Add to My Circle
                             </button>
-                        </div>
+                        </form>
 
-                    </form>
-                </section>
-
-                {/* Search Friends */}
-                <section className="mb-8">
-                    <label className="mb-2 block font-semibold text-indigo-950">
-                        Search Friends
-                    </label>
-
-                    <input
-                        type="text"
-                        placeholder="Search by name or email..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="w-full rounded-xl border border-violet-200 bg-white px-5 py-4 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                    />
-                </section>
-
-                {/* Friends List */}
-                <section>
-                    <h3 className="mb-5 text-2xl font-bold text-indigo-950">
-                        Your Friends
-                    </h3>
-
-                    {filteredFriends.length === 0 ? (
-
-                        <div className="rounded-2xl border-2 border-dashed border-violet-300 bg-white p-10 text-center">
-                            <h4 className="text-xl font-bold text-slate-800">
-                                No Friends Found
-                            </h4>
-                            <p className="mt-2 text-slate-600">
-                                Add a friend or try another search.
+                        <div className="mt-6 rounded-xl bg-pink-50 p-4">
+                            <p className="text-sm font-bold text-fuchsia-900">
+                                ✨ Stay Connected
+                            </p>
+                            <p className="mt-1 text-xs leading-5 text-gray-600">
+                                Add your friends and keep your community growing.
                             </p>
                         </div>
+                    </section>
 
-                    ) : (
+                    {/* Friend cards */}
+                    <section className="xl:col-span-2">
 
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 className="text-xl font-extrabold text-gray-900">
+                                    People in Your Circle
+                                </h2>
+                                <p className="mt-1 text-sm text-gray-500">
+                                    Your connections, all in one place.
+                                </p>
+                            </div>
 
-                            {filteredFriends.map((friend) => (
-
-                                <div
-                                    key={friend.id}
-                                    className="rounded-2xl border border-violet-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                                >
-
-                                    <div className="mb-4 flex items-center gap-4">
-
-                                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100 text-2xl font-bold text-indigo-700">
-                                            {friend.name.charAt(0).toUpperCase()}
-                                        </div>
-
-                                        <div>
-                                            <h4 className="text-lg font-bold text-slate-900">
-                                                {friend.name}
-                                            </h4>
-                                            <p className="break-all text-sm text-slate-600">
-                                                {friend.email}
-                                            </p>
-                                        </div>
-
-                                    </div>
-
-                                    <button
-                                        onClick={() => handleRemoveFriend(friend.id)}
-                                        className="w-full rounded-lg bg-red-100 px-4 py-2 font-semibold text-red-700 transition hover:bg-red-200"
-                                    >
-                                        Remove Friend
-                                    </button>
-
-                                </div>
-
-                            ))}
-
+                            <span className="rounded-full bg-pink-100 px-4 py-2 text-xs font-bold text-fuchsia-800">
+                                {filteredFriends.length} Found
+                            </span>
                         </div>
 
-                    )}
+                        {filteredFriends.length === 0 ? (
+                            <div className="rounded-2xl border border-dashed border-rose-200 bg-white px-6 py-14 text-center">
+                                <div className="text-5xl">💗</div>
 
-                </section>
+                                <h3 className="mt-4 font-bold text-gray-800">
+                                    {search ? "No friends found" : "Your circle is waiting!"}
+                                </h3>
+
+                                <p className="mt-2 text-sm text-gray-500">
+                                    {search
+                                        ? "Try another name or email."
+                                        : "Add your first friend to get started."}
+                                </p>
+                            </div>
+                        ) : (
+                            <div className="grid gap-4 sm:grid-cols-2">
+
+                                {filteredFriends.map((friend, index) => (
+                                    <article
+                                        key={friend.id}
+                                        className="group rounded-2xl border border-rose-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-fuchsia-200 hover:shadow-lg"
+                                    >
+                                        <div className="flex items-center gap-4">
+
+                                            <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl font-extrabold ${
+                                                avatarColors[index % avatarColors.length]
+                                            }`}>
+                                                {(friend.name || "F").charAt(0).toUpperCase()}
+                                            </div>
+
+                                            <div className="min-w-0 flex-1">
+                                                <h3 className="truncate font-extrabold text-gray-900">
+                                                    {friend.name}
+                                                </h3>
+
+                                                <p className="mt-1 truncate text-xs text-gray-500">
+                                                    {friend.email}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
+                                            <span className="text-xs font-semibold text-fuchsia-700">
+                                                ● Connected
+                                            </span>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDeleteFriend(friend.id)}
+                                                className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-100"
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+                        )}
+                    </section>
+                </div>
+
+                <footer className="py-8 text-center text-xs text-gray-400">
+                    © 2026 CircleUp. Made for meaningful connections.
+                </footer>
 
             </main>
-
         </div>
     );
 }

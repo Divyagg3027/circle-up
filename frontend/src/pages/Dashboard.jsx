@@ -3,233 +3,274 @@ import { Link } from "react-router-dom";
 import { useCircleUp } from "../context/CircleUpContext";
 
 function Dashboard() {
-    const {
-        groups,
-        friends,
-        expenses,
-        events
-    } = useCircleUp();
+    const { groups, friends, expenses, events } = useCircleUp();
 
     const totalExpenses = expenses.reduce(
         (total, expense) => total + Number(expense.amount),
         0
     );
 
+    const navigation = [
+        { name: "Dashboard", path: "/dashboard", icon: "⌂" },
+        { name: "Groups", path: "/groups", icon: "◉" },
+        { name: "Friends", path: "/friends", icon: "♧" },
+        { name: "Expenses", path: "/expenses", icon: "₹" },
+        { name: "Events", path: "/events", icon: "▦" },
+        { name: "Settings", path: "/settings", icon: "⚙" },
+    ];
+
     return (
-        <div className="min-h-screen bg-slate-100 text-slate-800">
+        <div className="min-h-screen bg-[#f5f6fb] md:flex">
 
-            {/* Header */}
-            <header className="flex flex-col gap-4 bg-slate-900 px-8 py-6 text-white sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold">
-                        CircleUp
-                    </h1>
-                    <p className="mt-1 text-sm text-slate-300">
-                        Connect, share and manage together.
-                    </p>
+            {/* Sidebar */}
+            <aside className="flex w-full flex-col bg-[#191932] p-5 text-white md:min-h-screen md:w-64 md:shrink-0">
+
+                <div className="mb-8 flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500 text-2xl font-bold">
+                        ◉
+                    </div>
+                    <h1 className="text-2xl font-extrabold">CircleUp</h1>
                 </div>
 
-                <div className="rounded-xl bg-slate-800 px-5 py-3">
-                    <p className="text-sm text-slate-300">
-                        Welcome back!
+                <p className="mb-3 px-3 text-xs font-bold uppercase tracking-widest text-gray-500">
+                    Workspace
+                </p>
+
+                <nav className="flex gap-2 overflow-x-auto md:flex-col">
+                    {navigation.map((item) => (
+                        <Link
+                            key={item.path}
+                            to={item.path}
+                            className={`flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                                item.path === "/dashboard"
+                                    ? "bg-violet-600 text-white"
+                                    : "text-gray-400 hover:bg-white/10 hover:text-white"
+                            }`}
+                        >
+                            <span className="text-lg">{item.icon}</span>
+                            {item.name}
+                        </Link>
+                    ))}
+                </nav>
+
+                <div className="mt-auto hidden rounded-2xl bg-violet-500/15 p-4 md:block">
+                    <p className="font-bold text-violet-200">
+                        Stay connected!
                     </p>
-                    <p className="font-semibold">
-                        Your Dashboard
+                    <p className="mt-2 text-xs leading-5 text-gray-400">
+                        Make plans, share moments and enjoy life together.
                     </p>
                 </div>
-            </header>
+            </aside>
 
-            {/* Main Content */}
-            <main className="mx-auto max-w-7xl px-5 py-8">
+            {/* Main content */}
+            <main className="min-w-0 flex-1 p-5 sm:p-8 lg:p-10">
 
-                {/* Summary Cards */}
-                <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {/* Header */}
+                <header className="mb-9 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <p className="text-sm font-medium text-gray-500">
+                            Your personal space
+                        </p>
+                        <h2 className="mt-1 text-3xl font-extrabold text-[#191932]">
+                            Dashboard
+                        </h2>
+                        <p className="mt-2 text-sm text-gray-500">
+                            Here's what's happening in your circle.
+                        </p>
+                    </div>
+
+                    <Link
+                        to="/groups"
+                        className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700"
+                    >
+                        + Create Group
+                    </Link>
+                </header>
+
+                {/* Summary cards */}
+                <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
                     <div className="rounded-2xl bg-white p-6 shadow-sm">
-                        <p className="text-sm font-medium text-slate-500">
-                            Total Groups
-                        </p>
-                        <h2 className="mt-3 text-3xl font-bold text-indigo-600">
+                        <div className="flex items-center justify-between">
+                            <p className="text-sm font-semibold text-gray-500">
+                                Total Groups
+                            </p>
+                            <span className="rounded-xl bg-violet-100 p-3 text-xl">
+                                👥
+                            </span>
+                        </div>
+                        <h3 className="mt-5 text-3xl font-extrabold text-[#191932]">
                             {groups.length}
-                        </h2>
+                        </h3>
+                        <p className="mt-2 text-xs text-gray-400">
+                            Your created groups
+                        </p>
                     </div>
 
                     <div className="rounded-2xl bg-white p-6 shadow-sm">
-                        <p className="text-sm font-medium text-slate-500">
-                            Total Friends
-                        </p>
-                        <h2 className="mt-3 text-3xl font-bold text-blue-600">
+                        <div className="flex items-center justify-between">
+                            <p className="text-sm font-semibold text-gray-500">
+                                Total Friends
+                            </p>
+                            <span className="rounded-xl bg-pink-100 p-3 text-xl">
+                                💜
+                            </span>
+                        </div>
+                        <h3 className="mt-5 text-3xl font-extrabold text-[#191932]">
                             {friends.length}
-                        </h2>
+                        </h3>
+                        <p className="mt-2 text-xs text-gray-400">
+                            People in your circle
+                        </p>
                     </div>
 
                     <div className="rounded-2xl bg-white p-6 shadow-sm">
-                        <p className="text-sm font-medium text-slate-500">
-                            Total Expenses
-                        </p>
-                        <h2 className="mt-3 text-3xl font-bold text-green-600">
+                        <div className="flex items-center justify-between">
+                            <p className="text-sm font-semibold text-gray-500">
+                                Total Expenses
+                            </p>
+                            <span className="rounded-xl bg-emerald-100 p-3 text-xl">
+                                💰
+                            </span>
+                        </div>
+                        <h3 className="mt-5 text-3xl font-extrabold text-[#191932]">
                             ₹{totalExpenses.toFixed(2)}
-                        </h2>
+                        </h3>
+                        <p className="mt-2 text-xs text-gray-400">
+                            Recorded spending
+                        </p>
                     </div>
 
                     <div className="rounded-2xl bg-white p-6 shadow-sm">
-                        <p className="text-sm font-medium text-slate-500">
-                            Total Events
-                        </p>
-                        <h2 className="mt-3 text-3xl font-bold text-orange-600">
+                        <div className="flex items-center justify-between">
+                            <p className="text-sm font-semibold text-gray-500">
+                                Total Events
+                            </p>
+                            <span className="rounded-xl bg-orange-100 p-3 text-xl">
+                                🎉
+                            </span>
+                        </div>
+                        <h3 className="mt-5 text-3xl font-extrabold text-[#191932]">
                             {events.length}
-                        </h2>
+                        </h3>
+                        <p className="mt-2 text-xs text-gray-400">
+                            Planned events
+                        </p>
                     </div>
-
                 </section>
 
-                {/* Quick Actions */}
-                <section className="mt-10">
-                    <h2 className="mb-5 text-2xl font-bold text-slate-900">
+                {/* Quick actions */}
+                <section className="mt-9">
+                    <h3 className="mb-5 text-xl font-extrabold text-[#191932]">
                         Quick Actions
-                    </h2>
+                    </h3>
 
-                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-
-                        <Link to="/groups"
-                            className="rounded-xl bg-indigo-600 p-5 text-center font-semibold text-white shadow transition hover:bg-indigo-700">
-                            Groups
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        <Link to="/groups" className="rounded-2xl border border-violet-100 bg-violet-50 p-5 transition hover:-translate-y-1">
+                            <span className="text-2xl">👥</span>
+                            <h4 className="mt-3 font-bold text-violet-900">
+                                Create a Group
+                            </h4>
+                            <p className="mt-1 text-xs text-violet-700">
+                                Bring people together
+                            </p>
                         </Link>
 
-                        <Link to="/friends"
-                            className="rounded-xl bg-blue-600 p-5 text-center font-semibold text-white shadow transition hover:bg-blue-700">
-                            Friends
+                        <Link to="/friends" className="rounded-2xl border border-pink-100 bg-pink-50 p-5 transition hover:-translate-y-1">
+                            <span className="text-2xl">🤝</span>
+                            <h4 className="mt-3 font-bold text-pink-900">
+                                Add a Friend
+                            </h4>
+                            <p className="mt-1 text-xs text-pink-700">
+                                Grow your circle
+                            </p>
                         </Link>
 
-                        <Link to="/expenses"
-                            className="rounded-xl bg-green-600 p-5 text-center font-semibold text-white shadow transition hover:bg-green-700">
-                            Expenses
+                        <Link to="/expenses" className="rounded-2xl border border-emerald-100 bg-emerald-50 p-5 transition hover:-translate-y-1">
+                            <span className="text-2xl">💳</span>
+                            <h4 className="mt-3 font-bold text-emerald-900">
+                                Add Expense
+                            </h4>
+                            <p className="mt-1 text-xs text-emerald-700">
+                                Track your spending
+                            </p>
                         </Link>
 
-                        <Link to="/events"
-                            className="rounded-xl bg-orange-600 p-5 text-center font-semibold text-white shadow transition hover:bg-orange-700">
-                            Events
+                        <Link to="/events" className="rounded-2xl border border-orange-100 bg-orange-50 p-5 transition hover:-translate-y-1">
+                            <span className="text-2xl">🎊</span>
+                            <h4 className="mt-3 font-bold text-orange-900">
+                                Plan an Event
+                            </h4>
+                            <p className="mt-1 text-xs text-orange-700">
+                                Make new memories
+                            </p>
                         </Link>
-
-                        <Link to="/settings"
-                            className="rounded-xl bg-slate-700 p-5 text-center font-semibold text-white shadow transition hover:bg-slate-800">
-                            Settings
-                        </Link>
-
                     </div>
                 </section>
 
-                {/* Recent Activity */}
-                <section className="mt-10">
-                    <h2 className="mb-5 text-2xl font-bold text-slate-900">
-                        Recent Activity
-                    </h2>
+                {/* Recent activity */}
+                <section className="mt-9 grid grid-cols-1 gap-6 xl:grid-cols-2">
 
-                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-
-                        {/* Groups */}
-                        <div className="rounded-2xl bg-white p-6 shadow-sm">
-                            <h3 className="mb-4 text-xl font-bold text-indigo-700">
+                    <div className="rounded-2xl bg-white p-6 shadow-sm">
+                        <div className="mb-5 flex items-center justify-between">
+                            <h3 className="text-lg font-extrabold text-[#191932]">
                                 Your Groups
                             </h3>
-
-                            {groups.length === 0 ? (
-                                <p className="text-slate-500">
-                                    No groups available.
-                                </p>
-                            ) : (
-                                groups.map((group) => (
-                                    <div key={group.id}
-                                        className="mb-3 rounded-lg bg-indigo-50 p-4">
-                                        <p className="font-semibold text-slate-800">
-                                            {group.name}
-                                        </p>
-                                        <p className="text-sm text-slate-600">
-                                            {group.description}
-                                        </p>
-                                    </div>
-                                ))
-                            )}
+                            <Link to="/groups" className="text-sm font-bold text-violet-600">
+                                View All →
+                            </Link>
                         </div>
 
-                        {/* Friends */}
-                        <div className="rounded-2xl bg-white p-6 shadow-sm">
-                            <h3 className="mb-4 text-xl font-bold text-blue-700">
-                                Your Friends
-                            </h3>
+                        {groups.length === 0 ? (
+                            <p className="rounded-xl bg-gray-50 p-5 text-sm text-gray-500">
+                                No groups yet. Create your first group!
+                            </p>
+                        ) : (
+                            groups.slice(0, 4).map((group) => (
+                                <div key={group.id} className="mb-3 rounded-xl bg-violet-50 p-4">
+                                    <p className="font-bold text-gray-800">
+                                        {group.name}
+                                    </p>
+                                    <p className="mt-1 text-xs text-gray-500">
+                                        {group.description || "No description"}
+                                    </p>
+                                </div>
+                            ))
+                        )}
+                    </div>
 
-                            {friends.length === 0 ? (
-                                <p className="text-slate-500">
-                                    No friends added.
-                                </p>
-                            ) : (
-                                friends.map((friend) => (
-                                    <div key={friend.id}
-                                        className="mb-3 rounded-lg bg-blue-50 p-4">
-                                        <p className="font-semibold text-slate-800">
+                    <div className="rounded-2xl bg-white p-6 shadow-sm">
+                        <div className="mb-5 flex items-center justify-between">
+                            <h3 className="text-lg font-extrabold text-[#191932]">
+                                Recent Friends
+                            </h3>
+                            <Link to="/friends" className="text-sm font-bold text-violet-600">
+                                View All →
+                            </Link>
+                        </div>
+
+                        {friends.length === 0 ? (
+                            <p className="rounded-xl bg-gray-50 p-5 text-sm text-gray-500">
+                                No friends added yet.
+                            </p>
+                        ) : (
+                            friends.slice(0, 4).map((friend) => (
+                                <div key={friend.id} className="mb-3 flex items-center gap-3 rounded-xl bg-pink-50 p-4">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-pink-200 font-bold text-pink-900">
+                                        {friend.name.charAt(0).toUpperCase()}
+                                    </div>
+                                    <div>
+                                        <p className="font-bold text-gray-800">
                                             {friend.name}
                                         </p>
-                                        <p className="text-sm text-slate-600">
+                                        <p className="text-xs text-gray-500">
                                             {friend.email}
                                         </p>
                                     </div>
-                                ))
-                            )}
-                        </div>
-
-                        {/* Expenses */}
-                        <div className="rounded-2xl bg-white p-6 shadow-sm">
-                            <h3 className="mb-4 text-xl font-bold text-green-700">
-                                Your Expenses
-                            </h3>
-
-                            {expenses.length === 0 ? (
-                                <p className="text-slate-500">
-                                    No expenses added.
-                                </p>
-                            ) : (
-                                expenses.map((expense) => (
-                                    <div key={expense.id}
-                                        className="mb-3 rounded-lg bg-green-50 p-4">
-                                        <p className="font-semibold text-slate-800">
-                                            {expense.name}
-                                        </p>
-                                        <p className="text-sm text-slate-600">
-                                            ₹{Number(expense.amount).toFixed(2)}
-                                        </p>
-                                    </div>
-                                ))
-                            )}
-                        </div>
-
-                        {/* Events */}
-                        <div className="rounded-2xl bg-white p-6 shadow-sm">
-                            <h3 className="mb-4 text-xl font-bold text-orange-700">
-                                Your Events
-                            </h3>
-
-                            {events.length === 0 ? (
-                                <p className="text-slate-500">
-                                    No events created.
-                                </p>
-                            ) : (
-                                events.map((event) => (
-                                    <div key={event.id}
-                                        className="mb-3 rounded-lg bg-orange-50 p-4">
-                                        <p className="font-semibold text-slate-800">
-                                            {event.name}
-                                        </p>
-                                        <p className="text-sm text-slate-600">
-                                            {event.date}
-                                        </p>
-                                        <p className="text-sm text-slate-600">
-                                            {event.location}
-                                        </p>
-                                    </div>
-                                ))
-                            )}
-                        </div>
-
+                                </div>
+                            ))
+                        )}
                     </div>
                 </section>
 
