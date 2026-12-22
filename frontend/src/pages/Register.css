@@ -1,61 +1,101 @@
 
-.register-container {
-    width: 380px;
-    margin: 70px auto;
-    padding: 30px;
-    text-align: center;
-    background-color: white;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px #cccccc;
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: #f0fdfa;
+    font-family: Arial, sans-serif;
 }
 
-.register-container h1 {
-    color: #5425c5;
-    margin-bottom: 10px;
+.register-box {
+    width: 100%;
+    max-width: 470px;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    border-top: 6px solid #0d9488;
+    box-shadow: 0 12px 35px rgba(15, 118, 110, 0.12);
 }
 
-.register-container p {
-    color: #666666;
-    margin-bottom: 25px;
+.register-box h1 {
+    color: #115e59;
+    margin-bottom: 8px;
 }
 
-.register-container input {
+.register-box p {
+    color: #64748b;
+}
+
+.register-box label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.register-box input {
     width: 100%;
     padding: 12px;
-    margin-bottom: 18px;
-    border: 1px solid #cccccc;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
-    box-sizing: border-box;
-    font-size: 15px;
-}
-
-.register-container input:focus {
     outline: none;
-    border-color: #5425c5;
 }
 
-.register-container button {
-    width: 100%;
-    padding: 12px;
-    background-color: #e46363;
-    color: white;
+.register-box input:focus {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px #ccfbf1;
+}
+
+.register-password {
+    display: flex;
+    gap: 8px;
+}
+
+.register-password input {
+    flex: 1;
+    min-width: 0;
+}
+
+.register-password button {
+    padding: 0 14px;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
+    background: #ccfbf1;
+    color: #115e59;
     cursor: pointer;
 }
 
-.register-container button:hover {
-    background-color: #51e162;
-}
-.login-container a,
-.register-container a {
-    color: #5425c5;
-    text-decoration: none;
+.register-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 8px;
     font-weight: bold;
+    cursor: pointer;
 }
 
-.login-container a:hover,
-.register-container a:hover {
-    text-decoration: underline;
+.register-button:hover {
+    background: #115e59;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-link a {
+    color: #0f766e;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .register-box {
+        padding: 24px;
+    }
 }
