@@ -11,6 +11,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.security.core.Authentication;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -40,5 +42,13 @@ public class AuthController {
         AuthResponse response = authService.loginUser(request);
 
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<String> getCurrentUser(Authentication authentication) {
+
+        return ResponseEntity.ok(
+                "Authenticated as: " + authentication.getName()
+        );
     }
 }
