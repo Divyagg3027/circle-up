@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -8,16 +7,18 @@ function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
 
     function handleLogin(e) {
         e.preventDefault();
+        setError("");
 
         if (!email.trim() || !password.trim()) {
-            alert("Please enter your email and password.");
+            setError("Please enter your email and password.");
             return;
         }
 
-        // Demo login only. Backend authentication will be added later.
+        // Demo login: no backend API request
         navigate("/dashboard");
     }
 
@@ -31,7 +32,6 @@ function Login() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500 text-2xl font-bold">
                         ◉
                     </span>
-
                     <span className="text-2xl font-extrabold tracking-tight">
                         CircleUp
                     </span>
@@ -55,7 +55,6 @@ function Login() {
                         in one beautiful place.
                     </p>
 
-                    {/* Decorative connection cards */}
                     <div className="mt-10 grid max-w-md grid-cols-3 gap-3">
                         <div className="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
                             <div className="text-2xl">👥</div>
@@ -78,9 +77,7 @@ function Login() {
                     © 2026 CircleUp · Connect. Share. Celebrate.
                 </p>
 
-                {/* Background decoration */}
                 <div className="pointer-events-none absolute -right-28 top-20 h-80 w-80 rounded-full border-[45px] border-violet-400/10" />
-
                 <div className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-violet-600/20 blur-3xl" />
             </section>
 
@@ -125,11 +122,9 @@ function Login() {
                         </div>
 
                         <div>
-                            <div className="mb-2 flex items-center justify-between gap-3">
-                                <label className="block text-sm font-bold text-gray-700">
-                                    Password
-                                </label>
-                            </div>
+                            <label className="mb-2 block text-sm font-bold text-gray-700">
+                                Password
+                            </label>
 
                             <div className="relative">
                                 <input
@@ -150,6 +145,12 @@ function Login() {
                                 </button>
                             </div>
                         </div>
+
+                        {error && (
+                            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                                {error}
+                            </p>
+                        )}
 
                         <button
                             type="submit"

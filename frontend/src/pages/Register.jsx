@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -10,32 +9,40 @@ function Register() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
 
     function handleRegister(e) {
         e.preventDefault();
+        setError("");
 
-        if (!name.trim() || !email.trim() || !password || !confirmPassword) {
-            alert("Please fill in all fields.");
+        if (
+            !name.trim() ||
+            !email.trim() ||
+            !password ||
+            !confirmPassword
+        ) {
+            setError("Please fill in all fields.");
             return;
         }
 
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(email)) {
-            alert("Please enter a valid email address.");
+            setError("Please enter a valid email address.");
             return;
         }
 
         if (password.length < 6) {
-            alert("Password must contain at least 6 characters.");
+            setError("Password must contain at least 6 characters.");
             return;
         }
 
         if (password !== confirmPassword) {
-            alert("Passwords do not match.");
+            setError("Passwords do not match.");
             return;
         }
 
+        // Demo registration: no backend API request
         alert("Registration successful! Please log in.");
         navigate("/login");
     }
@@ -46,7 +53,10 @@ function Register() {
             {/* Left information panel */}
             <section className="relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-[#073b35] px-7 py-8 text-white sm:px-12 lg:min-h-screen lg:w-[43%] lg:px-14">
 
-                <Link to="/login" className="relative z-10 flex items-center gap-3">
+                <Link
+                    to="/login"
+                    className="relative z-10 flex items-center gap-3"
+                >
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400 text-2xl font-bold text-[#073b35]">
                         ◉
                     </div>
@@ -57,6 +67,7 @@ function Register() {
                 </Link>
 
                 <div className="relative z-10 my-12">
+
                     <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-4 py-2 text-xs font-bold tracking-widest text-emerald-200">
                         START YOUR JOURNEY
                     </span>
@@ -75,12 +86,17 @@ function Register() {
                     </p>
 
                     <div className="mt-10 space-y-5">
+
                         <div className="flex items-center gap-4">
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                                 👥
                             </div>
+
                             <div>
-                                <p className="font-bold">Build your circle</p>
+                                <p className="font-bold">
+                                    Build your circle
+                                </p>
+
                                 <p className="text-xs text-emerald-100/60">
                                     Keep your favourite people close.
                                 </p>
@@ -91,8 +107,12 @@ function Register() {
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                                 💸
                             </div>
+
                             <div>
-                                <p className="font-bold">Share expenses</p>
+                                <p className="font-bold">
+                                    Share expenses
+                                </p>
+
                                 <p className="text-xs text-emerald-100/60">
                                     Organise shared spending easily.
                                 </p>
@@ -103,13 +123,18 @@ function Register() {
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                                 🎊
                             </div>
+
                             <div>
-                                <p className="font-bold">Create memories</p>
+                                <p className="font-bold">
+                                    Create memories
+                                </p>
+
                                 <p className="text-xs text-emerald-100/60">
                                     Plan events and enjoy together.
                                 </p>
                             </div>
                         </div>
+
                     </div>
                 </div>
 
@@ -118,7 +143,9 @@ function Register() {
                 </p>
 
                 <div className="pointer-events-none absolute -right-28 -top-24 h-80 w-80 rounded-full border-[45px] border-emerald-300/10" />
+
                 <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl" />
+
             </section>
 
             {/* Registration form */}
@@ -127,6 +154,7 @@ function Register() {
                 <div className="w-full max-w-lg">
 
                     <div className="mb-8">
+
                         <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-3xl">
                             ✨
                         </div>
@@ -142,11 +170,24 @@ function Register() {
                         <p className="mt-3 text-sm text-gray-500">
                             Sign up and make every moment more connected.
                         </p>
+
                     </div>
 
-                    <form onSubmit={handleRegister} className="space-y-4">
+                    <form
+                        onSubmit={handleRegister}
+                        className="space-y-4"
+                    >
 
+                        {/* Error message */}
+                        {error && (
+                            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                                {error}
+                            </p>
+                        )}
+
+                        {/* Full Name */}
                         <div>
+
                             <label className="mb-2 block text-sm font-bold text-gray-700">
                                 Full Name
                             </label>
@@ -159,9 +200,12 @@ function Register() {
                                 className="w-full rounded-xl border border-emerald-100 bg-white px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                                 required
                             />
+
                         </div>
 
+                        {/* Email */}
                         <div>
+
                             <label className="mb-2 block text-sm font-bold text-gray-700">
                                 Email Address
                             </label>
@@ -174,9 +218,12 @@ function Register() {
                                 className="w-full rounded-xl border border-emerald-100 bg-white px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                                 required
                             />
+
                         </div>
 
+                        {/* Password */}
                         <div>
+
                             <label className="mb-2 block text-sm font-bold text-gray-700">
                                 Password
                             </label>
@@ -189,55 +236,74 @@ function Register() {
                                 className="w-full rounded-xl border border-emerald-100 bg-white px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                                 required
                             />
+
                         </div>
 
+                        {/* Confirm Password */}
                         <div>
+
                             <div className="mb-2 flex items-center justify-between">
+
                                 <label className="text-sm font-bold text-gray-700">
                                     Confirm Password
                                 </label>
 
                                 <button
                                     type="button"
-                                    onClick={() => setShowPassword(!showPassword)}
+                                    onClick={() =>
+                                        setShowPassword(!showPassword)
+                                    }
                                     className="text-xs font-bold text-emerald-700 hover:text-emerald-900"
                                 >
-                                    {showPassword ? "Hide passwords" : "Show passwords"}
+                                    {showPassword
+                                        ? "Hide passwords"
+                                        : "Show passwords"}
                                 </button>
+
                             </div>
 
                             <input
                                 type={showPassword ? "text" : "password"}
                                 value={confirmPassword}
-                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                onChange={(e) =>
+                                    setConfirmPassword(e.target.value)
+                                }
                                 placeholder="Re-enter your password"
                                 className="w-full rounded-xl border border-emerald-100 bg-white px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                                 required
                             />
+
                         </div>
 
+                        {/* Submit button */}
                         <button
                             type="submit"
                             className="mt-3 w-full rounded-xl bg-[#087f68] px-5 py-4 font-bold text-white shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 hover:bg-[#066653]"
                         >
                             Create Account →
                         </button>
+
                     </form>
 
                     <p className="mt-7 text-center text-sm text-gray-600">
+
                         Already have an account?{" "}
+
                         <Link
                             to="/login"
                             className="font-bold text-emerald-700 hover:text-emerald-900"
                         >
                             Sign In
                         </Link>
+
                     </p>
 
                     <p className="mt-6 text-center text-xs text-gray-400">
                         © 2026 CircleUp · Connect. Share. Celebrate.
                     </p>
+
                 </div>
+
             </section>
         </div>
     );
