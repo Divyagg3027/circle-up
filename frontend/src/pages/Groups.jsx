@@ -1,7 +1,12 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCircleUp } from "../context/CircleUpContext";
+import {
+    getGroups,
+    createGroup,
+    deleteGroup,
+} from "../services/groupApi";
 
 function Groups() {
     const { groups, setGroups } = useCircleUp();
@@ -9,35 +14,94 @@ function Groups() {
     const [groupName, setGroupName] = useState("");
     const [description, setDescription] = useState("");
 
-    function handleCreateGroup(e) {
+    const [loading, setLoading] = useState(true);
+    const [creating, setCreating] = useState(false);
+    const [error, setError] = useState("");
+
+    // Fetch groups from Python backend
+    useEffect(() => {
+        async function fetchGroups() {
+            try {
+                setLoading(true);
+                setError("");
+
+                const response = await getGroups();
+
+                const groupList = Array.isArray(response)
+                    ? response
+                    : response?.groups;
+
+                if (!Array.isArray(groupList)) {
+                    throw new Error("Unexpected groups API response.");
+                }
+
+                setGroups(groupList);
+            } catch (err) {
+                setError(err.message || "Unable to load groups.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchGroups();
+    }, [setGroups]);
+
+    // Create group through API
+    async function handleCreateGroup(e) {
         e.preventDefault();
+        setError("");
 
         if (!groupName.trim()) {
-            alert("Please enter a group name.");
+            setError("Please enter a group name.");
             return;
         }
 
-        const newGroup = {
-            id: Date.now(),
-            name: groupName.trim(),
-            description: description.trim(),
-        };
+        try {
+            setCreating(true);
 
-        setGroups((previousGroups) => [...previousGroups, newGroup]);
+            const newGroup = await createGroup({
+                name: groupName.trim(),
+                description: description.trim(),
+            });
 
-        setGroupName("");
-        setDescription("");
+            if (!newGroup || newGroup.id === undefined) {
+                throw new Error(
+                    "Group response is missing its ID. Check the backend response format."
+                );
+            }
+
+            setGroups((previousGroups) => [
+                ...previousGroups,
+                newGroup,
+            ]);
+
+            setGroupName("");
+            setDescription("");
+        } catch (err) {
+            setError(err.message || "Unable to create group.");
+        } finally {
+            setCreating(false);
+        }
     }
 
-    function handleDeleteGroup(id) {
+    // Delete group through API
+    async function handleDeleteGroup(id) {
         const confirmDelete = window.confirm(
             "Are you sure you want to delete this group?"
         );
 
-        if (confirmDelete) {
+        if (!confirmDelete) return;
+
+        try {
+            setError("");
+
+            await deleteGroup(id);
+
             setGroups((previousGroups) =>
                 previousGroups.filter((group) => group.id !== id)
             );
+        } catch (err) {
+            setError(err.message || "Unable to delete group.");
         }
     }
 
@@ -119,6 +183,13 @@ function Groups() {
                     </Link>
                 </header>
 
+                {/* Error message */}
+                {error && (
+                    <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                        {error}
+                    </div>
+                )}
+
                 {/* Create group form */}
                 <section className="mb-9 rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8">
 
@@ -137,8 +208,10 @@ function Groups() {
                         </div>
                     </div>
 
-                    <form onSubmit={handleCreateGroup} className="grid grid-cols-1 gap-5 md:grid-cols-2">
-
+                    <form
+                        onSubmit={handleCreateGroup}
+                        className="grid grid-cols-1 gap-5 md:grid-cols-2"
+                    >
                         <div>
                             <label className="mb-2 block text-sm font-bold text-gray-700">
                                 Group Name
@@ -150,6 +223,7 @@ function Groups() {
                                 onChange={(e) => setGroupName(e.target.value)}
                                 placeholder="e.g. College Friends"
                                 className="w-full rounded-xl border border-orange-100 bg-orange-50/40 px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                                required
                             />
                         </div>
 
@@ -170,9 +244,10 @@ function Groups() {
                         <div className="md:col-span-2">
                             <button
                                 type="submit"
-                                className="rounded-xl bg-orange-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600"
+                                disabled={creating}
+                                className="rounded-xl bg-orange-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                + Create Group
+                                {creating ? "Creating..." : "+ Create Group"}
                             </button>
                         </div>
                     </form>
@@ -214,12 +289,17 @@ function Groups() {
                         <h3 className="text-xl font-extrabold text-[#29203d]">
                             All Groups
                         </h3>
+
                         <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-800">
                             {groups.length} Groups
                         </span>
                     </div>
 
-                    {groups.length === 0 ? (
+                    {loading ? (
+                        <div className="rounded-3xl bg-white px-5 py-16 text-center text-gray-500">
+                            Loading groups...
+                        </div>
+                    ) : groups.length === 0 ? (
                         <div className="rounded-3xl border-2 border-dashed border-orange-200 bg-white px-5 py-16 text-center">
                             <div className="text-5xl">👥</div>
                             <h4 className="mt-5 text-xl font-extrabold text-[#29203d]">
@@ -237,13 +317,15 @@ function Groups() {
                                     className="group rounded-2xl border border-orange-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                                 >
                                     <div className="flex items-start justify-between">
-                                        <div className={`flex h-12 w-12 items-center justify-center rounded-2xl text-2xl ${
-                                            index % 3 === 0
-                                                ? "bg-orange-100"
-                                                : index % 3 === 1
-                                                ? "bg-rose-100"
-                                                : "bg-amber-100"
-                                        }`}>
+                                        <div
+                                            className={`flex h-12 w-12 items-center justify-center rounded-2xl text-2xl ${
+                                                index % 3 === 0
+                                                    ? "bg-orange-100"
+                                                    : index % 3 === 1
+                                                    ? "bg-rose-100"
+                                                    : "bg-amber-100"
+                                            }`}
+                                        >
                                             👥
                                         </div>
 
