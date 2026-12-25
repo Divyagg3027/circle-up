@@ -82,7 +82,7 @@ class EventResponse(BaseModel):
     location: str | None
     start_time: datetime
     end_time: datetime
-    creator_id: UUID
+    creator_id: int
     group_id: UUID | None
     status: EventStatus
     created_at: datetime
