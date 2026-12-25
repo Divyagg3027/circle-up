@@ -49,3 +49,7 @@ venv/
 .coverage
 htmlcov/
 
+
+# Database backups
+*.dump
+*.sql

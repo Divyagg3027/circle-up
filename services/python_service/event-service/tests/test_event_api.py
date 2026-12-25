@@ -23,13 +23,13 @@ def test_health_endpoint(client):
     assert response.json()["status"] == "healthy"
 
 
-def test_create_event(client):
-    creator_id = str(uuid4())
+def test_create_event(client, auth_headers):
+    creator_id = 101
 
     response = client.post(
         "/events",
         json=event_payload(),
-        headers={"X-User-ID": creator_id}
+        headers=auth_headers(creator_id)
     )
 
     assert response.status_code == 201
@@ -41,13 +41,13 @@ def test_create_event(client):
     assert data["status"] == "upcoming"
 
 
-def test_get_event(client):
-    creator_id = str(uuid4())
+def test_get_event(client, auth_headers):
+    creator_id = 101
 
     create_response = client.post(
         "/events",
         json=event_payload(),
-        headers={"X-User-ID": creator_id}
+        headers=auth_headers(creator_id)
     )
 
     event_id = create_response.json()["id"]
@@ -58,14 +58,14 @@ def test_get_event(client):
     assert response.json()["id"] == event_id
 
 
-def test_list_events(client):
-    creator_id = str(uuid4())
+def test_list_events(client, auth_headers):
+    creator_id = 101
 
     for _ in range(2):
         client.post(
             "/events",
             json=event_payload(),
-            headers={"X-User-ID": creator_id}
+            headers=auth_headers(creator_id)
         )
 
     response = client.get("/events")
@@ -74,39 +74,42 @@ def test_list_events(client):
     assert len(response.json()) == 2
 
 
-def test_update_event(client):
-    creator_id = str(uuid4())
+
+def test_update_event(client, auth_headers):
+    creator_id = 101
 
     create_response = client.post(
         "/events",
         json=event_payload(),
-        headers={"X-User-ID": creator_id}
+        headers=auth_headers(creator_id)
     )
 
     event_id = create_response.json()["id"]
 
     response = client.patch(
         f"/events/{event_id}",
-        json={"title": "Updated CircleUp Meetup"}
+        json={"title": "Updated CircleUp Meetup"},
+        headers=auth_headers(creator_id)
     )
 
     assert response.status_code == 200
     assert response.json()["title"] == "Updated CircleUp Meetup"
 
-
-def test_delete_event(client):
-    creator_id = str(uuid4())
+def test_delete_event(client, auth_headers):
+    creator_id = 101
 
     create_response = client.post(
         "/events",
         json=event_payload(),
-        headers={"X-User-ID": creator_id}
+        headers=auth_headers(creator_id)
     )
 
     event_id = create_response.json()["id"]
 
-    response = client.delete(f"/events/{event_id}")
-
+    response = client.delete(
+    f"/events/{event_id}",
+    headers=auth_headers(creator_id)
+)
     assert response.status_code == 204
 
     get_response = client.get(f"/events/{event_id}")
@@ -120,7 +123,7 @@ def test_get_nonexistent_event(client):
     assert response.status_code == 404
 
 
-def test_create_event_with_invalid_time(client):
+def test_create_event_with_invalid_time(client, auth_headers):
     start_time = datetime.now(timezone.utc) + timedelta(days=2)
 
     payload = {
@@ -132,7 +135,29 @@ def test_create_event_with_invalid_time(client):
     response = client.post(
         "/events",
         json=payload,
-        headers={"X-User-ID": str(uuid4())}
+        headers=auth_headers(101)
     )
 
     assert response.status_code == 422
+
+def test_other_user_cannot_update_event(client, auth_headers):
+    creator_id = 101
+    another_user_id = 202
+
+    create_response = client.post(
+        "/events",
+        json=event_payload(),
+        headers=auth_headers(creator_id)
+    )
+
+    event_id = create_response.json()["id"]
+
+    response = client.patch(
+        f"/events/{event_id}",
+        json={"title": "Unauthorized Update"},
+        headers=auth_headers(another_user_id)
+    )
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Only the event creator can update this event"
+
