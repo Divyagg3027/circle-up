@@ -1,3 +1,4 @@
+
 package com.circleup.auth.security;
 
 import io.jsonwebtoken.Jwts;
@@ -16,21 +17,21 @@ public class JwtService {
 
     private final SecretKey secretKey;
 
-    // Constructor
     public JwtService(@Value("${jwt.secret}") String secret) {
 
         byte[] keyBytes = Decoders.BASE64.decode(secret);
-
         this.secretKey = Keys.hmacShaKeyFor(keyBytes);
     }
 
     // Generate JWT Token
-    public String generateToken(String email) {
+    public String generateToken(Long authUserId, String email, String role) {
 
         long currentTime = System.currentTimeMillis();
 
         return Jwts.builder()
                 .subject(email)
+                .claim("authUserId", authUserId)
+                .claim("role", role)
                 .issuedAt(new Date(currentTime))
                 .expiration(new Date(currentTime + 86400000))
                 .signWith(secretKey)
@@ -53,8 +54,7 @@ public class JwtService {
 
         try {
             String tokenEmail = extractEmail(token);
-
-            return tokenEmail.equals(email);
+            return email != null && tokenEmail.equals(email);
 
         } catch (JwtException | IllegalArgumentException ex) {
             return false;

@@ -57,7 +57,11 @@ public class AuthService {
         User savedUser = userRepository.save(user);
 
         // Generate JWT token
-        String token = jwtService.generateToken(savedUser.getEmail());
+        String token = jwtService.generateToken(
+                savedUser.getId(),
+                savedUser.getEmail(),
+                savedUser.getRole()
+        );
 
         return new AuthResponse(
                 "Registration successful",
@@ -81,7 +85,11 @@ public class AuthService {
         }
 
         // Generate JWT token
-        String token = jwtService.generateToken(user.getEmail());
+        String token = jwtService.generateToken(
+                user.getId(),
+                user.getEmail(),
+                user.getRole()
+        );
 
         return new AuthResponse(
                 "Login successful",
