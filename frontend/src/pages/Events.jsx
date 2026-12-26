@@ -1,7 +1,8 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCircleUp } from "../context/CircleUpContext";
+import { getEvents } from "../services/eventApi";
 
 function Events() {
     const { events, setEvents } = useCircleUp();
@@ -12,6 +13,38 @@ function Events() {
     const [description, setDescription] = useState("");
     const [search, setSearch] = useState("");
 
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    // Load events from Python backend
+    useEffect(() => {
+        async function loadEvents() {
+            try {
+                setLoading(true);
+                setError("");
+
+                const data = await getEvents();
+
+                const formattedEvents = data.map((event) => ({
+                    id: event.id,
+                    name: event.title,
+                    date: new Date(event.start_time).toLocaleString(),
+                    location: event.location || "",
+                    description: event.description || ""
+                }));
+
+                setEvents(formattedEvents);
+            } catch (error) {
+                setError(error.message || "Unable to load events.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadEvents();
+    }, [setEvents]);
+
+    // Temporary local event creation
     function handleCreateEvent(e) {
         e.preventDefault();
 
@@ -39,6 +72,7 @@ function Events() {
         setDescription("");
     }
 
+    // Temporary local event deletion
     function handleDeleteEvent(id) {
         const confirmDelete = window.confirm(
             "Are you sure you want to delete this event?"
@@ -335,7 +369,18 @@ function Events() {
                             </span>
                         </div>
 
-                        {filteredEvents.length === 0 ? (
+                        {loading ? (
+                            <div className="rounded-2xl bg-white p-10 text-center text-gray-600">
+                                Loading events...
+                            </div>
+                        ) : error ? (
+                            <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
+                                <p>{error}</p>
+                                <p className="mt-2 text-sm">
+                                    Please check the backend and APISIX connection.
+                                </p>
+                            </div>
+                        ) : filteredEvents.length === 0 ? (
                             <div className="rounded-2xl border border-dashed border-orange-200 bg-white px-6 py-14 text-center">
                                 <div className="text-5xl">🎈</div>
 

@@ -1,18 +1,21 @@
 
 import { apiRequest } from "./api";
-
-// Login API
 export async function loginUser(userData) {
-    return apiRequest("/auth/login", {
+    return apiRequest("/api/auth/login", {
         method: "POST",
         body: JSON.stringify(userData),
     });
 }
 
-// Registration API
 export async function registerUser(userData) {
-    return apiRequest("/auth/register", {
+    return apiRequest("/api/auth/register", {
         method: "POST",
         body: JSON.stringify(userData),
+    });
+}
+
+export async function getCurrentUser() {
+    return apiRequest("/api/auth/me", {
+        method: "GET",
     });
 }

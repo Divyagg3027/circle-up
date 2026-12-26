@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { loginUser } from "../services/authApi";
 
 function Login() {
     const navigate = useNavigate();
@@ -9,7 +11,7 @@ function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
         e.preventDefault();
         setError("");
 
@@ -18,8 +20,25 @@ function Login() {
             return;
         }
 
-        // Demo login: no backend API request
-        navigate("/dashboard");
+        try {
+            const response = await loginUser({
+                email: email.trim(),
+                password: password,
+            });
+
+            if (!response.token) {
+                throw new Error("Authentication token was not received.");
+            }
+
+            localStorage.setItem("token", response.token);
+            localStorage.setItem("username", response.username);
+            localStorage.setItem("email", response.email);
+
+            navigate("/dashboard");
+
+        } catch (error) {
+            setError(error.message || "Login failed. Please try again.");
+        }
     }
 
     return (
