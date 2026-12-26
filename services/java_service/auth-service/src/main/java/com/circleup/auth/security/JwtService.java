@@ -29,13 +29,14 @@ public class JwtService {
         long currentTime = System.currentTimeMillis();
 
         return Jwts.builder()
-                .subject(email)
-                .claim("authUserId", authUserId)
-                .claim("role", role)
-                .issuedAt(new Date(currentTime))
-                .expiration(new Date(currentTime + 86400000))
-                .signWith(secretKey)
-                .compact();
+            .subject(email)
+            .claim("authUserId", authUserId)
+            .claim("userId", authUserId)
+            .claim("role", role)
+            .issuedAt(new Date(currentTime))
+            .expiration(new Date(currentTime + 86400000))
+            .signWith(secretKey)
+            .compact();
     }
 
     // Extract email from JWT
