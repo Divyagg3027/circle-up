@@ -57,7 +57,11 @@ def verify_group_membership(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You are not a member of this group",
             )
-
+        if error.response.status_code == 404:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Group not found",
+            )
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="Group Service returned an unexpected response",
