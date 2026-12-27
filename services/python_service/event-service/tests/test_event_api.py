@@ -161,3 +161,69 @@ def test_other_user_cannot_update_event(client, auth_headers):
     assert response.status_code == 403
     assert response.json()["detail"] == "Only the event creator can update this event"
 
+def test_other_user_cannot_delete_event(client, auth_headers):
+    creator_id = 101
+    another_user_id = 202
+
+    create_response = client.post(
+        "/events",
+        json=event_payload(),
+        headers=auth_headers(creator_id)
+    )
+
+    event_id = create_response.json()["id"]
+
+    response = client.delete(
+        f"/events/{event_id}",
+        headers=auth_headers(another_user_id)
+    )
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Only the event creator can delete this event"
+def test_missing_jwt_returns_401(client):
+    response = client.post(
+        "/events",
+        json=event_payload()
+    )
+
+    assert response.status_code == 401
+def test_invalid_jwt_returns_401(client):
+    response = client.post(
+        "/events",
+        json=event_payload(),
+        headers={"Authorization": "Bearer invalid.token.value"}
+    )
+
+    assert response.status_code == 401
+def test_expired_jwt_returns_401(client, monkeypatch):
+    import jwt
+    from datetime import datetime, timedelta, timezone
+    import base64
+
+    from app.core.config import settings
+
+    test_secret = b"0123456789abcdef0123456789abcdef"
+
+    monkeypatch.setattr(
+        settings,
+        "JWT_SECRET",
+        base64.b64encode(test_secret).decode("utf-8")
+    )
+
+    expired_token = jwt.encode(
+        {
+            "userId": 101,
+            "role": "USER",
+            "exp": datetime.now(timezone.utc) - timedelta(minutes=5)
+        },
+        test_secret,
+        algorithm="HS256"
+    )
+
+    response = client.post(
+        "/events",
+        json=event_payload(),
+        headers={"Authorization": f"Bearer {expired_token}"}
+    )
+
+    assert response.status_code == 401
