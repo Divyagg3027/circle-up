@@ -35,7 +35,7 @@ public class JwtService {
             .claim("role", role)
             .issuedAt(new Date(currentTime))
             .expiration(new Date(currentTime + 86400000))
-            .signWith(secretKey)
+            .signWith(secretKey,Jwts.SIG.HS256)
             .compact();
     }
 
