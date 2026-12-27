@@ -1,3 +1,4 @@
+
 import base64
 import binascii
 
@@ -48,6 +49,7 @@ def get_current_user(
         return {
             "user_id": str(user_id),
             "role": role,
+            "token": credentials.credentials,
         }
 
     except (

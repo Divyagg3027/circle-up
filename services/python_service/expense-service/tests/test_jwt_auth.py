@@ -35,7 +35,11 @@ def test_valid_jwt_token():
     with patch("app.core.security.settings.jwt_secret", TEST_SECRET):
         result = get_current_user(create_credentials(token))
 
-    assert result == {"user_id": "1", "role": "USER"}
+    assert result == {
+    "user_id": "1",
+    "role": "USER",
+    "token": token,
+}
 
 
 def test_missing_token():
