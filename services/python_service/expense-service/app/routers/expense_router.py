@@ -1,3 +1,4 @@
+
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -6,6 +7,11 @@ from sqlalchemy.orm import Session
 from app.core.security import get_current_user
 from app.database.session import get_db
 from app.schemas.expense_schema import ExpenseCreate, ExpenseResponse
+
+from app.services.group_authorization_service import (
+    verify_group_membership,
+)
+
 from app.services.expense_service import (
     create_group_expense,
     fetch_expense,
@@ -30,6 +36,8 @@ def create_expense_endpoint(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    verify_group_membership(request.group_id, current_user)
+
     try:
         return create_group_expense(
             db=db,
@@ -51,6 +59,7 @@ def get_group_expenses(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    verify_group_membership(group_id, current_user)
     return fetch_group_expenses(db, group_id)
 
 
@@ -65,6 +74,7 @@ def get_expense(
     if expense is None:
         raise HTTPException(status_code=404, detail="Expense not found")
 
+    verify_group_membership(expense.group_id, current_user)
     return expense
 
 
@@ -74,6 +84,22 @@ def delete_expense_endpoint(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    expense = fetch_expense(db, expense_id)
+
+    if expense is None:
+        raise HTTPException(status_code=404, detail="Expense not found")
+
+    member = verify_group_membership(expense.group_id, current_user)
+
+    if (
+        expense.paid_by != current_user["user_id"]
+        and member["role"] != "ADMIN"
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Only the expense creator or group admin can delete this expense",
+        )
+
     deleted = remove_expense(db, expense_id)
 
     if not deleted:
