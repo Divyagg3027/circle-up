@@ -3,6 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.core.security import get_current_user
 from app.database.session import get_db
 from app.schemas.expense_schema import ExpenseCreate, ExpenseResponse
 from app.services.expense_service import (
@@ -27,6 +28,7 @@ def expense_health():
 def create_expense_endpoint(
     request: ExpenseCreate,
     db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     try:
         return create_group_expense(
@@ -34,7 +36,7 @@ def create_expense_endpoint(
             group_id=request.group_id,
             description=request.description,
             total=request.amount,
-            paid_by=request.paid_by,
+            paid_by=current_user["user_id"],
             member_ids=request.member_ids,
             split_type=request.split_type,
             shares=request.shares,
@@ -47,6 +49,7 @@ def create_expense_endpoint(
 def get_group_expenses(
     group_id: UUID,
     db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     return fetch_group_expenses(db, group_id)
 
@@ -55,6 +58,7 @@ def get_group_expenses(
 def get_expense(
     expense_id: UUID,
     db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     expense = fetch_expense(db, expense_id)
 
@@ -68,6 +72,7 @@ def get_expense(
 def delete_expense_endpoint(
     expense_id: UUID,
     db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     deleted = remove_expense(db, expense_id)
 

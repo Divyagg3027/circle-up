@@ -6,7 +6,6 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class SettlementCreate(BaseModel):
     group_id: UUID
-    paid_by: str = Field(min_length=1, max_length=255)
     paid_to: str = Field(min_length=1, max_length=255)
     amount: Decimal = Field(
         gt=0,
