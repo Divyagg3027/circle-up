@@ -11,7 +11,7 @@ from app.schemas.event import EventCreate, EventUpdate
 def create_event(
     db: Session,
     event_data: EventCreate,
-    creator_id: UUID
+    creator_id: int
 ) -> Event:
     if event_data.group_id is not None:
         # Group membership validation will be integrated

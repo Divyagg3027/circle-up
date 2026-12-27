@@ -10,7 +10,7 @@ from app.models.event_participant import ParticipantStatus
 class ParticipantResponse(BaseModel):
     id: UUID
     event_id: UUID
-    user_id: UUID
+    user_id: int
     joined_at: datetime
     status: ParticipantStatus
 

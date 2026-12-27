@@ -13,7 +13,7 @@ from app.models.event_participant import (
 def create_participant(
     db: Session,
     event_id: UUID,
-    user_id: UUID
+    user_id: int
 ) -> EventParticipant:
     participant = EventParticipant(
         event_id=event_id,
@@ -30,7 +30,7 @@ def create_participant(
 def get_participant(
     db: Session,
     event_id: UUID,
-    user_id: UUID
+    user_id: int
 ) -> EventParticipant | None:
     return (
         db.query(EventParticipant)

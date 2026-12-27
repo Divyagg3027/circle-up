@@ -3,6 +3,7 @@ from datetime import datetime
 import enum
 
 from sqlalchemy import (
+    BigInteger,
     Uuid,
     DateTime,
     Enum,
@@ -44,11 +45,11 @@ class EventParticipant(Base):
         index=True
     )
 
-    user_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid,
-        nullable=False,
-        index=True
-    )
+    user_id: Mapped[int] = mapped_column(
+    BigInteger,
+    nullable=False,
+    index=True
+)
 
     joined_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

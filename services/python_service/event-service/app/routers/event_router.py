@@ -1,27 +1,19 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.database.session import get_db
 from app.schemas.event import EventCreate, EventUpdate, EventResponse
 from app.services import event_service
+from app.core.security import get_current_user
 
 
 router = APIRouter(
     prefix="/events",
     tags=["Events"]
 )
-
-
-# Temporary identity header.
-# Replace with shared JWT authentication once integrated
-# with the Java authentication service.
-def get_current_user_id(
-    x_user_id: UUID = Header(..., alias="X-User-ID")
-) -> UUID:
-    return x_user_id
 
 
 @router.post(
@@ -32,13 +24,13 @@ def get_current_user_id(
 def create_event(
     event_data: EventCreate,
     db: Session = Depends(get_db),
-    creator_id: UUID = Depends(get_current_user_id)
+    current_user: dict = Depends(get_current_user)
 ):
     try:
         return event_service.create_event(
             db=db,
             event_data=event_data,
-            creator_id=creator_id
+            creator_id=current_user["userId"]
         )
     except ValueError as error:
         raise HTTPException(
@@ -83,6 +75,7 @@ def get_event(
         )
 
 
+
 @router.patch(
     "/{event_id}",
     response_model=EventResponse
@@ -90,14 +83,24 @@ def get_event(
 def update_event(
     event_id: UUID,
     event_data: EventUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user)
 ):
     try:
+        event = event_service.get_event(db, event_id)
+
+        if event.creator_id != current_user["userId"]:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Only the event creator can update this event"
+            )
+
         return event_service.update_event(
             db=db,
             event_id=event_id,
             event_data=event_data
         )
+
     except ValueError as error:
         if str(error) == "Event not found":
             raise HTTPException(
@@ -117,13 +120,23 @@ def update_event(
 )
 def delete_event(
     event_id: UUID,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user)
 ):
     try:
+        event = event_service.get_event(db, event_id)
+
+        if event.creator_id != current_user["userId"]:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Only the event creator can delete this event"
+            )
+
         event_service.delete_event(
             db=db,
             event_id=event_id
         )
+
     except ValueError as error:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

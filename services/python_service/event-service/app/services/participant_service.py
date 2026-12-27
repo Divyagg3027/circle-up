@@ -11,7 +11,7 @@ from app.repositories import participant_repository
 def join_event(
     db: Session,
     event_id: UUID,
-    user_id: UUID
+    user_id: int
 ):
     # Check whether the event exists.
     event = event_repository.get_event_by_id(db, event_id)
@@ -55,7 +55,7 @@ def list_event_participants(
 def cancel_participation(
     db: Session,
     event_id: UUID,
-    user_id: UUID
+    user_id: int
 ):
     event = event_repository.get_event_by_id(db, event_id)
 

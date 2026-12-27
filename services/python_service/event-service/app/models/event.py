@@ -7,6 +7,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Uuid,
+    BigInteger,
     Enum,
     func
 )
@@ -57,11 +58,11 @@ class Event(Base):
         nullable=False
     )
 
-    creator_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid,
-        nullable=False,
-        index=True
-    )
+    creator_id: Mapped[int] = mapped_column(
+    BigInteger,
+    nullable=False,
+    index=True
+)
 
     group_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid,

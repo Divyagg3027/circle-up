@@ -52,9 +52,11 @@ class AuthServiceTest {
         // Arrange: Prepare test data
 
         User user = new User();
+        user.setId(1L);
         user.setUsername("divya");
         user.setEmail("divya@example.com");
         user.setPassword("encodedPassword");
+        user.setRole("USER");
 
         LoginRequest request = new LoginRequest();
         request.setEmail("divya@example.com");
@@ -66,7 +68,7 @@ class AuthServiceTest {
         when(passwordEncoder.matches("password123", "encodedPassword"))
                 .thenReturn(true);
 
-        when(jwtService.generateToken("divya@example.com"))
+        when(jwtService.generateToken(1L, "divya@example.com", "USER"))
                 .thenReturn("test-jwt-token");
 
         // Act: Execute the method
@@ -122,9 +124,13 @@ class AuthServiceTest {
                 .thenReturn("encodedPassword");
 
         when(userRepository.save(org.mockito.ArgumentMatchers.any(User.class)))
-                .thenAnswer(invocation -> invocation.getArgument(0));
+                .thenAnswer(invocation -> {
+                        User savedUser = invocation.getArgument(0);
+                        savedUser.setId(1L);
+                        return savedUser;
+                });
 
-        when(jwtService.generateToken("divya@example.com"))
+        when(jwtService.generateToken(1L, "divya@example.com", "USER"))
                 .thenReturn("test-jwt-token");
 
         // Act

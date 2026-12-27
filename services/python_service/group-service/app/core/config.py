@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -19,6 +18,8 @@ class Settings(BaseSettings):
     db_name: str
     db_user: str
     db_password: str
+
+    jwt_secret: str
 
 
 settings = Settings()

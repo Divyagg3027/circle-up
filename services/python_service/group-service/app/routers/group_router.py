@@ -1,7 +1,12 @@
 
 from uuid import UUID
 from app.services.group_service import update_group_details
-from fastapi import APIRouter, Depends, Header, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+import base64
+import jwt
+
+from app.core.config import settings
 from sqlalchemy.orm import Session
 
 from app.database.session import get_db
@@ -21,12 +26,53 @@ router = APIRouter(
 )
 
 
-# Temporary identity dependency for local development.
-# Replace with verified JWT authentication before deployment.
+# JWT Bearer authentication
+security = HTTPBearer(auto_error=False)
+
+
 def get_current_user_id(
-    x_user_id: str = Header(..., alias="X-User-ID")
+    credentials: HTTPAuthorizationCredentials = Depends(security)
 ) -> str:
-    return x_user_id
+
+    if credentials is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication token is missing",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    token = credentials.credentials
+
+    try:
+        payload = jwt.decode(
+            token,
+            base64.b64decode(settings.jwt_secret, validate=True),
+            algorithms=["HS256"]
+        )
+
+        user_id = payload.get("userId")
+
+        if not isinstance(user_id, int) or isinstance(user_id, bool) or user_id <= 0:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid user ID in token"
+            )
+
+        return str(user_id)
+
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token has expired",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    except jwt.InvalidTokenError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid authentication token",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
 
 
 # API 1: Create a group
