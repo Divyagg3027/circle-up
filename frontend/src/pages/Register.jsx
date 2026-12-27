@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { registerUser } from "../services/authApi";
 
 function Register() {
     const navigate = useNavigate();
@@ -10,8 +12,9 @@ function Register() {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
         e.preventDefault();
         setError("");
 
@@ -32,8 +35,9 @@ function Register() {
             return;
         }
 
-        if (password.length < 6) {
-            setError("Password must contain at least 6 characters.");
+        // Java backend requires at least 8 characters
+        if (password.length < 8) {
+            setError("Password must contain at least 8 characters.");
             return;
         }
 
@@ -42,9 +46,27 @@ function Register() {
             return;
         }
 
-        // Demo registration: no backend API request
-        alert("Registration successful! Please log in.");
-        navigate("/login");
+        try {
+            setLoading(true);
+
+            // Call Java Registration API
+            const response = await registerUser({
+                username: name.trim(),
+                email: email.trim(),
+                password: password,
+            });
+
+            alert(response.message || "Registration successful! Please log in.");
+
+            navigate("/login");
+
+        } catch (error) {
+            setError(
+                error.message || "Registration failed. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (
@@ -232,7 +254,7 @@ function Register() {
                                 type={showPassword ? "text" : "password"}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Create a password (minimum 6 characters)"
+                                placeholder="Create a password (minimum 8 characters)"
                                 className="w-full rounded-xl border border-emerald-100 bg-white px-4 py-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                                 required
                             />
@@ -278,9 +300,12 @@ function Register() {
                         {/* Submit button */}
                         <button
                             type="submit"
-                            className="mt-3 w-full rounded-xl bg-[#087f68] px-5 py-4 font-bold text-white shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 hover:bg-[#066653]"
+                            disabled={loading}
+                            className="mt-3 w-full rounded-xl bg-[#087f68] px-5 py-4 font-bold text-white shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 hover:bg-[#066653] disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                            Create Account →
+                            {loading
+                                ? "Creating Account..."
+                                : "Create Account →"}
                         </button>
 
                     </form>
