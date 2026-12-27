@@ -9,7 +9,6 @@ class ExpenseCreate(BaseModel):
     group_id: UUID
     description: str = Field(min_length=1, max_length=255)
     amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
-    paid_by: str = Field(min_length=1, max_length=255)
     member_ids: list[str] = Field(min_length=1)
     split_type: Literal["equal", "exact", "percentage"]
     shares: dict[str, Decimal] | None = None
