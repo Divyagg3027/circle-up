@@ -1,0 +1,64 @@
+﻿[
+  {
+    "id": "circleup-groups",
+    "name": "CircleUp Group Service Routes",
+    "uris": [
+      "/api/v1/groups",
+      "/api/v1/groups/",
+      "/api/v1/groups/*"
+    ],
+    "methods": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "plugins": {
+      "cors": {
+        "allow_origins": "http://localhost:5173",
+        "allow_methods": "GET,POST,PATCH,DELETE,OPTIONS",
+        "allow_headers": "Authorization,Content-Type",
+        "expose_headers": "*",
+        "max_age": 3600,
+        "allow_credential": false
+      }
+    },
+    "upstream": {
+      "type": "roundrobin",
+      "nodes": {
+        "group-service:8000": 1
+      }
+    }
+  },
+  {
+    "id": "circleup-invitations",
+    "name": "CircleUp Group Invitation Routes",
+    "uris": [
+      "/api/v1/invitations",
+      "/api/v1/invitations/*"
+    ],
+    "methods": [
+      "GET",
+      "POST",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "plugins": {
+      "cors": {
+        "allow_origins": "http://localhost:5173",
+        "allow_methods": "GET,POST,DELETE,OPTIONS",
+        "allow_headers": "Authorization,Content-Type",
+        "expose_headers": "*",
+        "max_age": 3600,
+        "allow_credential": false
+      }
+    },
+    "upstream": {
+      "type": "roundrobin",
+      "nodes": {
+        "group-service:8000": 1
+      }
+    }
+  }
+]
