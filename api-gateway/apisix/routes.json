@@ -1,4 +1,5 @@
-﻿[
+﻿
+[
   {
     "id": "circleup-groups",
     "name": "CircleUp Group Service Routes",
@@ -58,6 +59,22 @@
       "type": "roundrobin",
       "nodes": {
         "group-service:8000": 1
+      }
+    }
+  },
+  {
+    "id": "circleup-frontend-route",
+    "name": "CircleUp React Frontend Route",
+    "uri": "/*",
+    "methods": [
+      "GET",
+      "HEAD"
+    ],
+    "priority": -1,
+    "upstream": {
+      "type": "roundrobin",
+      "nodes": {
+        "circleup-frontend:80": 1
       }
     }
   }
