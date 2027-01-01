@@ -40,6 +40,25 @@ function Login() {
             setError(error.message || "Login failed. Please try again.");
         }
     }
+        /*
+       function handleLogin(e) {
+    e.preventDefault();
+    setError("");
+
+    if (!email.trim() || !password.trim()) {
+        setError("Please enter your email and password.");
+        return;
+    }
+
+    // Temporary demo login
+    localStorage.removeItem("token");
+    localStorage.setItem("demoMode", "true");
+    localStorage.setItem("username", email.split("@")[0]);
+    localStorage.setItem("email", email.trim());
+
+    navigate("/dashboard");
+}
+    */
 
     return (
         <div className="min-h-screen bg-[#f5f2ff] md:flex">
