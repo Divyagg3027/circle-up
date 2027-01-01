@@ -2,9 +2,11 @@
 package com.circleup.notification.service;
 
 import com.circleup.notification.entity.Notification;
+import com.circleup.notification.entity.NotificationPreference;
 import com.circleup.notification.entity.NotificationType;
 import com.circleup.notification.exception.NotificationNotFoundException;
 import com.circleup.notification.repository.NotificationRepository;
+import com.circleup.notification.repository.NotificationPreferenceRepository;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,6 +28,9 @@ class NotificationServiceTest {
     @Mock
     private NotificationRepository notificationRepository;
 
+    @Mock
+    private NotificationPreferenceRepository preferenceRepository;
+
     @InjectMocks
     private NotificationService notificationService;
 
@@ -43,17 +48,136 @@ class NotificationServiceTest {
     }
 
     @Test
-    void createNotificationTest() {
+    void createNotificationWhenPreferenceEnabledTest() {
+
+        NotificationPreference preference = new NotificationPreference();
+        preference.setUserId(4L);
+        preference.setNotificationType(NotificationType.GROUP);
+        preference.setEnabled(true);
+
+        when(preferenceRepository.findByUserIdAndNotificationType(
+                4L, NotificationType.GROUP))
+                .thenReturn(Optional.of(preference));
+
         when(notificationRepository.save(notification))
                 .thenReturn(notification);
 
-        Notification result =
+        Optional<Notification> result =
                 notificationService.createNotification(notification);
 
-        assertNotNull(result);
-        assertEquals(1L, result.getId());
+        assertTrue(result.isPresent());
+        assertEquals(1L, result.get().getId());
 
-        verify(notificationRepository, times(1)).save(notification);
+        verify(notificationRepository).save(notification);
+    }
+
+    @Test
+    void skipNotificationWhenPreferenceDisabledTest() {
+
+        NotificationPreference preference = new NotificationPreference();
+        preference.setUserId(4L);
+        preference.setNotificationType(NotificationType.GROUP);
+        preference.setEnabled(false);
+
+        when(preferenceRepository.findByUserIdAndNotificationType(
+                4L, NotificationType.GROUP))
+                .thenReturn(Optional.of(preference));
+
+        Optional<Notification> result =
+                notificationService.createNotification(notification);
+
+        assertTrue(result.isEmpty());
+
+        verify(notificationRepository, never()).save(any());
+    }
+
+    @Test
+    void createNotificationWhenNoPreferenceExistsTest() {
+
+        when(preferenceRepository.findByUserIdAndNotificationType(
+                4L, NotificationType.GROUP))
+                .thenReturn(Optional.empty());
+
+        when(notificationRepository.save(notification))
+                .thenReturn(notification);
+
+        Optional<Notification> result =
+                notificationService.createNotification(notification);
+
+        assertTrue(result.isPresent());
+
+        verify(notificationRepository).save(notification);
+    }
+
+    @Test
+    void skipDuplicateNotificationTest() {
+
+        notification.setDeduplicationKey("GROUP-101");
+
+        when(preferenceRepository.findByUserIdAndNotificationType(
+                4L, NotificationType.GROUP))
+                .thenReturn(Optional.empty());
+
+        when(notificationRepository
+                .existsByRecipientUserIdAndDeduplicationKey(
+                        4L, "GROUP-101"))
+                .thenReturn(true);
+
+        Optional<Notification> result =
+                notificationService.createNotification(notification);
+
+        assertTrue(result.isEmpty());
+
+        verify(notificationRepository, never()).save(any());
+    }
+
+    @Test
+    void allowSameEventForDifferentRecipientsTest() {
+
+        notification.setRecipientUserId(99L);
+        notification.setDeduplicationKey("GROUP-101");
+
+        when(preferenceRepository.findByUserIdAndNotificationType(
+                99L, NotificationType.GROUP))
+                .thenReturn(Optional.empty());
+
+        when(notificationRepository
+                .existsByRecipientUserIdAndDeduplicationKey(
+                        99L, "GROUP-101"))
+                .thenReturn(false);
+
+        when(notificationRepository.save(notification))
+                .thenReturn(notification);
+
+        Optional<Notification> result =
+                notificationService.createNotification(notification);
+
+        assertTrue(result.isPresent());
+
+        verify(notificationRepository).save(notification);
+    }
+
+    @Test
+    void allowNotificationWithoutDeduplicationKeyTest() {
+
+        notification.setDeduplicationKey(null);
+
+        when(preferenceRepository.findByUserIdAndNotificationType(
+                4L, NotificationType.GROUP))
+                .thenReturn(Optional.empty());
+
+        when(notificationRepository.save(notification))
+                .thenReturn(notification);
+
+        Optional<Notification> result =
+                notificationService.createNotification(notification);
+
+        assertTrue(result.isPresent());
+
+        verify(notificationRepository, never())
+                .existsByRecipientUserIdAndDeduplicationKey(anyLong(), anyString());
+
+        verify(notificationRepository).save(notification);
     }
 
     @Test
@@ -116,7 +240,7 @@ class NotificationServiceTest {
 
         notificationService.deleteNotification(1L, 4L);
 
-        verify(notificationRepository, times(1)).delete(notification);
+        verify(notificationRepository).delete(notification);
     }
 
     @Test
