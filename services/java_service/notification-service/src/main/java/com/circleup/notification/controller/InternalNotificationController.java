@@ -1,3 +1,4 @@
+
 package com.circleup.notification.controller;
 
 import com.circleup.notification.dto.CreateNotificationRequest;
@@ -10,6 +11,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/internal/notifications")
@@ -31,18 +34,26 @@ public class InternalNotificationController {
         notification.setTitle(request.getTitle());
         notification.setMessage(request.getMessage());
         notification.setType(request.getType());
+        notification.setDeduplicationKey(request.getDeduplicationKey());
 
-        Notification savedNotification =
+        Optional<Notification> savedNotification =
                 notificationService.createNotification(notification);
 
+        // Notification skipped because the preference is disabled or it is a duplicate.
+        if (savedNotification.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        Notification saved = savedNotification.get();
+
         NotificationResponse response = new NotificationResponse(
-                savedNotification.getId(),
-                savedNotification.getRecipientUserId(),
-                savedNotification.getTitle(),
-                savedNotification.getMessage(),
-                savedNotification.getType(),
-                savedNotification.isRead(),
-                savedNotification.getCreatedAt()
+                saved.getId(),
+                saved.getRecipientUserId(),
+                saved.getTitle(),
+                saved.getMessage(),
+                saved.getType(),
+                saved.isRead(),
+                saved.getCreatedAt()
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
