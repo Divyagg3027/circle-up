@@ -44,13 +44,27 @@ public class JwtService {
         return extractAllClaims(token).getSubject();
     }
 
-    // Validate JWT
+    // Validate JWT signature, expiry and user ID claims
     public boolean isTokenValid(String token) {
         try {
             Claims claims = extractAllClaims(token);
+
+            Long authUserId = claims.get("authUserId", Long.class);
+            Long userId = claims.get("userId", Long.class);
+            String email = claims.getSubject();
+            String role = claims.get("role", String.class);
+
             return claims.getExpiration() != null
                     && claims.getExpiration().getTime() > System.currentTimeMillis()
-                    && claims.get("authUserId") != null;
+                    && authUserId != null
+                    && authUserId > 0
+                    && userId != null
+                    && userId.equals(authUserId)
+                    && email != null
+                    && !email.isBlank()
+                    && role != null
+                    && !role.isBlank();
+
         } catch (RuntimeException ex) {
             return false;
         }
