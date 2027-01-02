@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.models.event_participant import ParticipantStatus
 from app.repositories import event_repository
 from app.repositories import participant_repository
-
+from app.services.notification_service import send_notification
 
 def join_event(
     db: Session,
@@ -29,13 +29,24 @@ def join_event(
             raise ValueError("User has already joined this event")
 
         # Allow a previously cancelled participant to rejoin.
-        return participant_repository.reactivate_participant(
+        participant = participant_repository.reactivate_participant(
             db, participant
         )
+    else:
+        participant = participant_repository.create_participant(
+            db, event_id, user_id
+        )
 
-    return participant_repository.create_participant(
-        db, event_id, user_id
-    )
+    # Notify the event creator after successful participation.
+    if event.creator_id != user_id:
+        send_notification(
+            recipient_user_id=str(event.creator_id),
+            title="New event participant",
+            message=f"A user has joined your event '{event.title}'.",
+            notification_type="EVENT"
+        )
+
+    return participant
 
 
 def list_event_participants(
