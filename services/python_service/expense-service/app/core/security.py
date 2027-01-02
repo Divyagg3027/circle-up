@@ -25,6 +25,7 @@ def get_current_user(
     try:
         secret_key = base64.b64decode(
             settings.jwt_secret,
+            altchars=b"-_",
             validate=True,
         )
 

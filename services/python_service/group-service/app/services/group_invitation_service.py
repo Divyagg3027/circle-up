@@ -76,7 +76,8 @@ def send_invitation(
             recipient_user_id=invited_user_id,
             title="New group invitation",
             message=f"You have received an invitation to join a group.",
-            notification_type="GROUP"
+            notification_type="GROUP",
+            deduplication_key=f"group-invitation:{invitation.id}"
         )
 
         return invitation
