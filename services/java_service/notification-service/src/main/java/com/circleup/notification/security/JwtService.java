@@ -40,9 +40,22 @@ public class JwtService {
     public boolean isTokenValid(String token) {
         try {
             Claims claims = extractAllClaims(token);
+
+            Long authUserId = claims.get("authUserId", Long.class);
+            Long userId = claims.get("userId", Long.class);
+            String role = claims.get("role", String.class);
+
             return claims.getSubject() != null
-                    && claims.get("authUserId") != null
-                    && claims.get("role") != null;
+                    && !claims.getSubject().isBlank()
+                    && claims.getExpiration() != null
+                    && claims.getExpiration().getTime() > System.currentTimeMillis()
+                    && authUserId != null
+                    && authUserId > 0
+                    && userId != null
+                    && userId.equals(authUserId)
+                    && role != null
+                    && !role.isBlank();
+
         } catch (JwtException | IllegalArgumentException ex) {
             return false;
         }
