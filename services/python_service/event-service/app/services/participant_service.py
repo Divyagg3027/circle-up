@@ -43,7 +43,8 @@ def join_event(
             recipient_user_id=str(event.creator_id),
             title="New event participant",
             message=f"A user has joined your event '{event.title}'.",
-            notification_type="EVENT"
+            notification_type="EVENT",
+            deduplication_key=f"event-participant:{event_id}:{user_id}"
         )
 
     return participant

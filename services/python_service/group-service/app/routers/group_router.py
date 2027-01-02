@@ -46,7 +46,11 @@ def get_current_user_id(
     try:
         payload = jwt.decode(
             token,
-            base64.b64decode(settings.jwt_secret, validate=True),
+            base64.b64decode(
+                settings.jwt_secret,
+                altchars=b"-_",
+                validate=True
+            ),
             algorithms=["HS256"]
         )
 

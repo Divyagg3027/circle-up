@@ -15,7 +15,11 @@ bearer_scheme = HTTPBearer(auto_error=False)
 def get_jwt_signing_key() -> bytes:
     """Decode the shared Base64 JWT secret."""
     try:
-        return base64.b64decode(settings.JWT_SECRET, validate=True)
+        return base64.b64decode(
+            settings.JWT_SECRET,
+            altchars=b"-_",
+            validate=True
+        )
     except (ValueError, binascii.Error):
         raise RuntimeError("JWT_SECRET must be valid Base64")
 

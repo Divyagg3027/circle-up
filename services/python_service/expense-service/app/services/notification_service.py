@@ -13,7 +13,8 @@ def send_notification(
     recipient_user_id: str,
     title: str,
     message: str,
-    notification_type: str
+    notification_type: str,
+    deduplication_key: str | None = None
 ) -> None:
     if not settings.internal_api_key:
         logger.warning("Notification skipped: API key not configured")
@@ -29,14 +30,15 @@ def send_notification(
         "Content-Type": "application/json"
     }
 
-    payload = {
-        "recipientUserId": int(recipient_user_id),
-        "title": title,
-        "message": message,
-        "type": notification_type
-    }
-
     try:
+        payload = {
+            "recipientUserId": int(recipient_user_id),
+            "title": title,
+            "message": message,
+            "type": notification_type,
+            "deduplicationKey": deduplication_key
+        }
+
         response = httpx.post(
             url,
             json=payload,

@@ -94,7 +94,8 @@ def create_group_expense(
                     recipient_user_id=user_id,
                     title="New group expense",
                     message=f"A new expense '{description}' of {total} was added.",
-                    notification_type="EXPENSE"
+                    notification_type="EXPENSE",
+                    deduplication_key=f"expense-created:{expense.id}"
                 )
 
         return expense
