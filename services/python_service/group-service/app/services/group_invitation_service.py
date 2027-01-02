@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
-
+from app.services.notification_service import send_notification
 from app.repositories.group_invitation_repository import (
     create_invitation,
     get_invitation_by_id,
@@ -71,6 +71,13 @@ def send_invitation(
 
         db.commit()
         db.refresh(invitation)
+
+        send_notification(
+            recipient_user_id=invited_user_id,
+            title="New group invitation",
+            message=f"You have received an invitation to join a group.",
+            notification_type="GROUP"
+        )
 
         return invitation
 

@@ -1,0 +1,56 @@
+
+import logging
+
+import httpx
+
+from app.core.config import settings
+
+
+logger = logging.getLogger(__name__)
+
+
+def send_notification(
+    recipient_user_id: str,
+    title: str,
+    message: str,
+    notification_type: str
+) -> None:
+    if not settings.internal_api_key:
+        logger.warning("Notification skipped: API key not configured")
+        return
+
+    url = (
+        f"{settings.notification_service_url.rstrip('/')}"
+        "/internal/notifications"
+    )
+
+    headers = {
+        "X-Internal-API-Key": settings.internal_api_key,
+        "Content-Type": "application/json"
+    }
+
+    payload = {
+        "recipientUserId": int(recipient_user_id),
+        "title": title,
+        "message": message,
+        "type": notification_type
+    }
+
+    try:
+        response = httpx.post(
+            url,
+            json=payload,
+            headers=headers,
+            timeout=5.0
+        )
+
+        if response.status_code not in (201, 204):
+            logger.warning(
+                "Notification service returned status %s",
+                response.status_code
+            )
+
+    except Exception:
+        logger.exception(
+            "Notification failed; business operation will continue"
+        )

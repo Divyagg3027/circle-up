@@ -1,4 +1,4 @@
-
+from app.services.notification_service import send_notification
 from decimal import Decimal
 
 from sqlalchemy.orm import Session
@@ -87,6 +87,15 @@ def create_group_expense(
         db.commit()
 
         db.refresh(expense)
+
+        for user_id in member_ids:
+            if user_id != paid_by:
+                send_notification(
+                    recipient_user_id=user_id,
+                    title="New group expense",
+                    message=f"A new expense '{description}' of {total} was added.",
+                    notification_type="EXPENSE"
+                )
 
         return expense
 
